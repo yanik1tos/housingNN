@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.26)  8 OCT 2026 00:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.26)  8 OCT 2026 09:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -308,66 +308,266 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-<../images/input3.jpg, id=133, 1091.07625pt x 922.44624pt>
+<../images/input3.jpg, id=157, 1091.07625pt x 922.44624pt>
 File: ../images/input3.jpg Graphic file (type jpg)
 <use ../images/input3.jpg>
 Package pdftex.def Info: ../images/input3.jpg  used on input line 73.
 (pdftex.def)             Requested size: 310.4979pt x 262.5058pt.
  [2] [3 <../images/input3.jpg>]
-<../images/desmos-mse.png, id=146, 803.0pt x 803.0pt>
+<../images/desmos-mse.png, id=170, 803.0pt x 803.0pt>
 File: ../images/desmos-mse.png Graphic file (type png)
 <use ../images/desmos-mse.png>
 Package pdftex.def Info: ../images/desmos-mse.png  used on input line 121.
 (pdftex.def)             Requested size: 137.9979pt x 137.99078pt.
  [4 <../images/desmos-mse.png>]
-<../images/desmos-mae.png, id=158, 803.0pt x 803.0pt>
+<../images/desmos-mae.png, id=182, 803.0pt x 803.0pt>
 File: ../images/desmos-mae.png Graphic file (type png)
 <use ../images/desmos-mae.png>
 Package pdftex.def Info: ../images/desmos-mae.png  used on input line 156.
 (pdftex.def)             Requested size: 137.9979pt x 137.99078pt.
  [5 <../images/desmos-mae.png>]
-<../images/desmos-huber.png, id=166, 803.0pt x 803.0pt>
+<../images/desmos-huber.png, id=191, 803.0pt x 803.0pt>
 File: ../images/desmos-huber.png Graphic file (type png)
 <use ../images/desmos-huber.png>
 Package pdftex.def Info: ../images/desmos-huber.png  used on input line 207.
 (pdftex.def)             Requested size: 137.9979pt x 137.99078pt.
  [6 <../images/desmos-huber.png>]
-<../images/graph_jumps_dots_labels.png, id=178, 722.7pt x 578.16pt>
+<../images/graph_jumps_dots_labels.png, id=203, 722.7pt x 578.16pt>
 File: ../images/graph_jumps_dots_labels.png Graphic file (type png)
 <use ../images/graph_jumps_dots_labels.png>
 Package pdftex.def Info: ../images/graph_jumps_dots_labels.png  used on input line 266.
 (pdftex.def)             Requested size: 169.0519pt x 135.24126pt.
-<../images/graph_weight_bias_loss_sharp.png, id=179, 722.7pt x 578.16pt>
+<../images/graph_weight_bias_loss_sharp.png, id=204, 722.7pt x 578.16pt>
 File: ../images/graph_weight_bias_loss_sharp.png Graphic file (type png)
 <use ../images/graph_weight_bias_loss_sharp.png>
 Package pdftex.def Info: ../images/graph_weight_bias_loss_sharp.png  used on input line 272.
 (pdftex.def)             Requested size: 169.0519pt x 135.24126pt.
- [7 <../images/graph_jumps_dots_labels.png> <../images/graph_weight_bias_loss_sharp.png>] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17]
-Overfull \hbox (2.44392pt too wide) in paragraph at lines 872--886
+ [7 <../images/graph_jumps_dots_labels.png> <../images/graph_weight_bias_loss_sharp.png>] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17] [18]
+Overfull \hbox (2.44392pt too wide) in paragraph at lines 938--955
 \OT1/cmr/m/n/10 I have suc-cess-fully learned the the-ory be-hind linear-regression mod-els and trained
  []
 
-[18] (./document.aux)
+[19]
+Overfull \hbox (44.77866pt too wide) in paragraph at lines 963--983
+[]\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-van-spilbergenstraat-
+ []
+
+
+Overfull \hbox (16.40265pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 14-1/44452060/,450000,1057 RG Am-s-ter-dam,52,120,4,2,1,1924,3.5290826862522695
+ []
+
+
+Overfull \hbox (59.11205pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-appartement-bouwnummer-
+ []
+
+
+Overfull \hbox (62.8889pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 246-bouwnr-246/43241250/,557722,1019 AK Am-s-ter-dam,63,70,3,2,1,2028,3.3291910453427476
+ []
+
+
+Overfull \hbox (55.41757pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-groen-van-prinstererstraat-
+ []
+
+
+Overfull \hbox (8.88971pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-jodenbreestraat-
+ []
+
+
+Overfull \hbox (16.19437pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 116/44402894/,575000,1011 NS Am-s-ter-dam,76,160,3,2,1,1967,0.16489635585843254
+ []
+
+
+Overfull \hbox (33.05637pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-nieuwe-prinsengracht-
+ []
+
+
+Overfull \hbox (9.24988pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 66-f/44411499/,725000,1018 VT Am-s-ter-dam,73,90,3,2,1,1891,0.5250307767661186
+ []
+
+
+Overfull \hbox (1.02861pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-catharina-van-
+ []
+
+
+Overfull \hbox (71.3611pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 rennesstraat-1-3/80865022/,825000,1077 KW Am-s-ter-dam,109,120,4,3,1,1956,3.361108507056456
+ []
+
+
+Overfull \hbox (2.55638pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-sarphatistraat-
+ []
+
+
+Overfull \hbox (22.99991pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 45-c/44420367/,2270000,1018 EW Am-s-ter-dam,160,90,5,4,1,1803,0.7578746398819639
+ []
+
+
+Overfull \hbox (2.723pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-zeeburgerkade-
+ []
+
+
+Overfull \hbox (12.9999pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 588/80879881/,625000,1019 HR Am-s-ter-dam,77,210,3,2,1,1990,2.6880432367673266
+ []
+
+
+Overfull \hbox (32.7231pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-appartement-bouwnr-
+ []
+
+
+Overfull \hbox (14.66658pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 478/43040952/,720000,1025 WL Am-s-ter-dam,118,50,4,3,1,2020,3.3330363961161567
+ []
+
+
+Overfull \hbox (113.58447pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-luzacstraat-5-h/44460365/,1075000,1051
+ []
+
+
+Overfull \hbox (167.75021pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 JB Am-s-ter-dam,110,120,5,4,1,1927,2.67572661197875 https://www.funda.nl/en/detail/koop/amsterdam/appartement-
+ []
+
+
+Overfull \hbox (75.375pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 city-lofts-bouwnr-17/44467389/,439417,1095 PG Am-s-ter-dam,51,30,2,1,1,2027,3.922587009907094
+ []
+
+
+Overfull \hbox (108.61223pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-veerstraat-16-1/43308493/,600000,1075
+ []
+
+
+Overfull \hbox (173.30577pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 ST Am-s-ter-dam,63,275,4,2,1,1912,3.7328415044309105 https://www.funda.nl/en/detail/koop/amsterdam/appartement-
+ []
+
+
+Overfull \hbox (68.66664pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 oudeschans-17-2/80831296/,550000,1011 KR Am-s-ter-dam,74,275,2,1,1,1824,0.7655211122551681
+ []
+
+
+Overfull \hbox (97.14003pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-kleiburg-607/44481440/,335000,1104
+ []
+
+
+Overfull \hbox (164.83353pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 EA Am-s-ter-dam,69,90,4,3,1,2016,7.316545781961656 https://www.funda.nl/en/detail/koop/amsterdam/appartement-
+ []
+
+
+Overfull \hbox (68.72224pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 ladogameerhof-189/43342659/,450000,1060 RE Am-s-ter-dam,72,90,3,2,1,1999,8.534226873138111
+ []
+
+
+Overfull \hbox (98.22339pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-lutonhof-465/44419943/,395000,1043
+ []
+
+
+Overfull \hbox (165.18074pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 EG Am-s-ter-dam,46,70,2,1,1,2020,4.996493734601094 https://www.funda.nl/en/detail/koop/amsterdam/appartement-
+ []
+
+
+Overfull \hbox (57.69443pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 griftstraat-6-1/80857409/,450000,1079 ZA Am-s-ter-dam,54,160,2,1,1,1936,2.7887945123300275
+ []
+
+
+Overfull \hbox (11.5842pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-liftado-urban-80-
+ []
+
+
+Overfull \hbox (47.19441pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 95-bouwnr-525/43206231/,564000,1064 AB Am-s-ter-dam,80,50,3,2,1,2028,4.79882789073355
+ []
+
+
+Overfull \hbox (6.36194pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-emmastraat-32-
+ []
+
+
+Overfull \hbox (13.41658pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 k/43130695/,3350000,1075 HV Am-s-ter-dam,300,275,4,6,1,1921,2.8477699579495637
+ []
+
+
+Overfull \hbox (11.1397pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 https://www.funda.nl/en/detail/koop/amsterdam/appartement-jozef-israelskade-
+ []
+
+
+Overfull \hbox (15.91656pt too wide) in paragraph at lines 963--983
+\OT1/cmr/m/n/10 89-2/43328927/,850000,1073 RB Am-s-ter-dam,113,160,6,4,1,1923,2.061875592256622 
+ []
+
+[20] [21]
+Overfull \hbox (10.55647pt too wide) in paragraph at lines 990--1090
+[]\OT1/cmr/m/n/10 [ 0.00044228 156.77162735 21.8110601 ] [ 0.00040452 155.05560144 23.07934028]
+ []
+
+[22] [23]
+Overfull \hbox (5.27864pt too wide) in paragraph at lines 1091--1095
+[]\OT1/cmr/m/n/10 Mean: [ 0.00056885 156.65563096 22.17741745] Std : [ 0.00042978 18.76766956
+ []
+
+
+Overfull \hbox (0.55646pt too wide) in paragraph at lines 1101--1201
+[]\OT1/cmr/m/n/10 [ 0.00058715 236.84550824 37.82107479] [ 0.00149293 332.5684603 53.9153777
+ []
+
+[24] [25]
+Overfull \hbox (5.27864pt too wide) in paragraph at lines 1203--1207
+[]\OT1/cmr/m/n/10 Mean: [ 0.00077532 190.11176338 27.49729524] Std : [ 0.00055889 72.05817785
+ []
+
+[26] [27]
+Overfull \hbox (5.27864pt too wide) in paragraph at lines 1315--1319
+[]\OT1/cmr/m/n/10 Mean: [ 0.00053982 153.79857803 21.96287158] Std : [ 0.00037417 17.58688833
+ []
+
+[28] (./document.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `document.out' has not changed.
-(rerunfilecheck)             Checksum: 949DCCE1E6635981135BA73411A9418D;3983.
+(rerunfilecheck)             Checksum: 7D04749CA3C1716FF03A3C31082572A8;4895.
  ) 
 Here is how much of TeX's memory you used:
- 10011 strings out of 476182
- 152574 string characters out of 5795595
+ 10033 strings out of 476182
+ 152814 string characters out of 5795595
  1935975 words of memory out of 5000000
- 31825 multiletter control sequences out of 15000+600000
+ 31831 multiletter control sequences out of 15000+600000
  566618 words of font info for 71 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,20n,79p,585b,503s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/lenikitos/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/eurosym/feymr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on document.pdf (18 pages, 672789 bytes).
+Output written on document.pdf (28 pages, 690070 bytes).
 PDF statistics:
- 329 PDF objects out of 1000 (max. 8388607)
- 264 compressed objects within 3 object streams
- 63 named destinations out of 1000 (max. 500000)
- 271 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 400 PDF objects out of 1000 (max. 8388607)
+ 324 compressed objects within 4 object streams
+ 79 named destinations out of 1000 (max. 500000)
+ 319 words of extra memory for PDF output out of 10000 (max. 10000000)
 
