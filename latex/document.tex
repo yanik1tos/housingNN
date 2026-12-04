@@ -216,24 +216,25 @@ poorly. Furthermore, this loss function is not differentiable at $y = t$, as in
 $\frac{|0|}{0}$ there is division by 0.
 
 
-Another proof that this function is not differentiable at 0 is using limits from
-both sides.
+We can prove that the loss function derivative is not differentiable at $y = t$ by evaluating the
+limit from both sides. Let $y$, the prediction, approach the target $t$.
+
 
 \[
 \begin{split}
-\text{let } &\Delta = y - t \\
-\\
-\lim_{h \to 0^+} \frac{|h|}{h} &= \lim_{h \to 0^+} \frac{+h}{+h} = +1 \\
-\lim_{h \to 0^-} \frac{|h|}{h} &= \lim_{h \to 0^-} \frac{+h}{-h} = -1 \\
+\lim_{y \to t^+} \frac{|y - t|}{y - t} &= \lim_{y \to t^+} \frac{+(y - t)}{+(y - t)} = +1 \\
+\lim_{y \to t^-} \frac{|y - t|}{y - t} &= \lim_{y \to t^-} \frac{+(y - t)}{-(y - t)} = -1 \\
 +1 &\neq -1 \\
-\lim_{h \to 0^+} L' &\neq \lim_{h \to 0^-} L' \\
-\therefore \lim_{h \to 0} &\text{ does not exist}
+\lim_{y \to t^+} L' &\neq \lim_{y \to t^-} L' \\
+\therefore \lim_{y \to t} L' &\text{ does not exist}
 \end{split}
 \]
 
 
-For my calculations I will define the gradient of MAE at $y = t$ as 1,
-to make the gradient continuous.
+For my calculations I will define the gradient of MAE at $y = t$ as 1. This convention
+would not have a noticable impact on my experiment, as difference between $y - t$ have
+an almost impossible chance of being exactly 0, and even if it does it would not cause
+a significant change in training or testing results.
 
 \begin{align}
 L_\mathrm{MAE}' &=
@@ -261,18 +262,18 @@ L_\mathrm{MAE}' &=
         \doublespacing
 
         \begin{align}
-        \text{let } h &= y - t \\
+        \text{let } d &= y - t \\
         \notag
         L_\mathrm{Huber} &=
         \begin{cases}
-        \frac{1}{2} (h) ^ 2, & |h| \leq \delta \\
-        \delta |h| - \frac{1}{2} \delta^2, & |h| > \delta
+        \frac{1}{2} (d) ^ 2, & |d| \leq \delta \\
+        \delta |d| - \frac{1}{2} \delta^2, & |d| > \delta
         \end{cases}
         \label{eq:loss_huber} \\
         L_\mathrm{Huber}' &=
         \begin{cases}
-        h, & |h| \leq \delta \\
-        \delta \frac{|h|}{h}, & |h| > \delta
+        d, & |d| \leq \delta \\
+        \delta \frac{|d|}{d}, & |d| > \delta
         \end{cases}
         \notag
         \end{align}
