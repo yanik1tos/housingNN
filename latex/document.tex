@@ -451,8 +451,8 @@ h &= h - \frac{\partial L}{\partial h}
 However, the derivative might be too big, and the weight/bias could change too much. This could
 cause instability, as the weight could overshoot all the time, and it might never reach the
 minimum. To address this a learning rate constant is introduced - $\eta$. The derivative is
-multiplied by it to ensure that the steps are small so that the minimum is achieved no matter
-what. The formula for weight change becomes:
+multiplied by it to ensure that the steps are small and thereby reduce overshooting. The
+formula for weight change becomes:
 
 \begin{equation}
 h = h - \frac{\partial L}{\partial h} \times \eta
@@ -837,11 +837,11 @@ Finally everything is set up. I have trained 100 models with each loss function 
 \begin{tabular}{c|c|c|c}
 & mean loss & $\mathrm{MAE}_t$ & $\mathrm{MAPE}$ \\
 \hline
-MSE & 0.00056885 & 156.66 & 22.17 \\
+MSE & 5.69 {\times} 10^{-4} & 156.66 & 22.17 \\
 \hline
-MAE & 0.00077532 & 190.11 & 27.5 \\
+MAE & 7.75 {\times} 10^{-4} & 190.11 & 27.5 \\
 \hline
-Huber & 0.00053982 & 153.8 & 21.96 \\
+Huber & 5.4 {\times} 10^{-4} & 153.8 & 21.96 \\
 \end{tabular}
 \end{table}
 
@@ -1049,7 +1049,7 @@ https://www.funda.nl/en/detail/koop/amsterdam/appartement-jozef-israelskade-89-2
 \subsection{MSE final results}
 
 
-\textattachfile[color=1 0 0]{a.txt}{a.txt}
+% \textattachfile[color=1 0 0]{a.txt}{a.txt}
 % \embedfile{a}
 
 Mean: [  0.00056885 156.65563096  22.17741745]

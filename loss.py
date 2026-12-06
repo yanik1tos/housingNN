@@ -23,6 +23,7 @@ def mae_prime(x, *args):
 
 
 def huber(x, k=HUBER_K, *args):
+    # print(k)
     return np.where(np.abs(x) <= k, mse(x),
                     k * np.abs(x) - 1/2 * k ** 2)
 
