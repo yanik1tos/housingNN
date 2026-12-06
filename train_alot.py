@@ -2,6 +2,7 @@
 #coding:utf
 
 import numpy as np
+from concurrent.futures import ProcessPoolExecutor
 
 import activation
 import loss as floss
@@ -22,8 +23,8 @@ FEATURES = ["area", "year", "distance"]
 pathdata_2021 = "data/amsterdam_houses_all_distance.csv"
 
 
-n = 30
-EPOCHS = 50
+n = 100
+EPOCHS = 100
 
 
 def train(x_train, y_train, x_test, y_test, LOSS_FUNCTION, LOSS_FUNCTION_PRIME, HUBER_K=303):
@@ -59,7 +60,7 @@ def train(x_train, y_train, x_test, y_test, LOSS_FUNCTION, LOSS_FUNCTION_PRIME, 
     return avg_loss, avg_error, avg_erper
 
 
-def do_loss(LOSS_FUNCTION, LOSS_FUNCTION_PRIME, HUBER_K=303):
+def do_loss(loss_name, LOSS_FUNCTION, LOSS_FUNCTION_PRIME, HUBER_K=303):
     l = np.zeros((n, 3))
 
     for i in range(n):
@@ -73,6 +74,9 @@ def do_loss(LOSS_FUNCTION, LOSS_FUNCTION_PRIME, HUBER_K=303):
         l[i][1] = avg_error
         l[i][2] = avg_erper
 
+
+    print(f"Finished loss {loss_name}")
+
     return l
 
 
@@ -84,32 +88,35 @@ print()
 
 readData = DataLoaderCSV(pathdata_2021)
 
-res_mse   = do_loss(floss.mse  , floss.mse_prime)
-print("Finshed MSE")
-res_mae   = do_loss(floss.mae  , floss.mae_prime)
-print("Finished MAE")
-res_huber0 = do_loss(floss.huber, floss.huber_prime, HUBER_K=0.5)
-print("Finished HUBER 0.5")
-res_huber1 = do_loss(floss.huber, floss.huber_prime, HUBER_K=1)
-print("Finished HUBER 1")
-res_huber2 = do_loss(floss.huber, floss.huber_prime, HUBER_K=1.345)
-print("Finished HUBER 1.345")
-res_huber3 = do_loss(floss.huber, floss.huber_prime, HUBER_K=1.5)
-print("Finished HUBER 1.5")
 
 
-# print(res_mse)
-# print(res_mae)
-# print(res_huber)
+with ProcessPoolExecutor(max_workers=10) as executor:
 
+    # fut_mse    = executor.submit(do_loss, "mse"   , floss.mse  , floss.mse_prime)
+    # fut_mae    = executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime)
+    fut_huber0 = executor.submit(do_loss, "huber0", floss.huber, floss.huber_prime, HUBER_K=0.1)
+    fut_huber1 = executor.submit(do_loss, "huber1", floss.huber, floss.huber_prime, HUBER_K=0.2)
+    fut_huber2 = executor.submit(do_loss, "huber2", floss.huber, floss.huber_prime, HUBER_K=0.3)
+    fut_huber3 = executor.submit(do_loss, "huber3", floss.huber, floss.huber_prime, HUBER_K=0.4)
+
+    # res_mse    = fut_mse   .result()
+    # res_mae    = fut_mae   .result()
+    res_huber0 = fut_huber0.result()
+    res_huber1 = fut_huber1.result()
+    res_huber2 = fut_huber2.result()
+    res_huber3 = fut_huber3.result()
+
+
+
+print()
 print()
 
 print("Mean Loss | MAE | MAPE")
 
 print()
 
-print(res_mse)
-print(res_mae)
+# print(res_mse)
+# print(res_mae)
 print(res_huber0)
 print(res_huber1)
 print(res_huber2)
@@ -118,37 +125,37 @@ print(res_huber3)
 print()
 
 
-print("----------MSE")
-print("Mean:", np.mean(res_mse, axis=0))
-print("Std :", np.std(res_mse, axis=0, ddof=1))
-print("Min :", np.min(res_mse, axis=0))
-print("Max :", np.max(res_mse, axis=0))
+# print("----------MSE")
+# print("Mean:", np.mean(res_mse, axis=0))
+# print("Std :", np.std(res_mse, axis=0, ddof=1))
+# print("Min :", np.min(res_mse, axis=0))
+# print("Max :", np.max(res_mse, axis=0))
 
-print("----------MAE")
-print("Mean:", np.mean(res_mae, axis=0))
-print("Std :", np.std(res_mae, axis=0, ddof=1))
-print("Min :", np.min(res_mae, axis=0))
-print("Max :", np.max(res_mae, axis=0))
+# print("----------MAE")
+# print("Mean:", np.mean(res_mae, axis=0))
+# print("Std :", np.std(res_mae, axis=0, ddof=1))
+# print("Min :", np.min(res_mae, axis=0))
+# print("Max :", np.max(res_mae, axis=0))
 
-print("----------HUBER 0.5")
+print("----------HUBER 0.1")
 print("Mean:", np.mean(res_huber0, axis=0))
 print("Std :", np.std(res_huber0, axis=0, ddof=1))
 print("Min :", np.min(res_huber0, axis=0))
 print("Max :", np.max(res_huber0, axis=0))
 
-print("----------HUBER 1")
+print("----------HUBER 0.2")
 print("Mean:", np.mean(res_huber1, axis=0))
 print("Std :", np.std(res_huber1, axis=0, ddof=1))
 print("Min :", np.min(res_huber1, axis=0))
 print("Max :", np.max(res_huber1, axis=0))
 
-print("----------HUBER 1.345")
+print("----------HUBER 0.3")
 print("Mean:", np.mean(res_huber2, axis=0))
 print("Std :", np.std(res_huber2, axis=0, ddof=1))
 print("Min :", np.min(res_huber2, axis=0))
 print("Max :", np.max(res_huber2, axis=0))
 
-print("----------HUBER 1.5")
+print("----------HUBER 0.4")
 print("Mean:", np.mean(res_huber3, axis=0))
 print("Std :", np.std(res_huber3, axis=0, ddof=1))
 print("Min :", np.min(res_huber3, axis=0))
