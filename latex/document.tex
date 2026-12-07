@@ -85,7 +85,7 @@ the function that connects independent and dependent variables is linear.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{input3.jpg}
+    \includegraphics[width=0.7\textwidth]{input3.jpg}
     \caption{Model Representation}
 \end{figure}
 
@@ -344,7 +344,7 @@ To visualize how gradient descent would look while multiple variables are changi
 I have computed this contour map where $y$, $t$ are fixed and $w_2$ and $w_3$ are
 random constants, and depending on how $w_1$ and $b$ are tweaked (by the axis)
 the loss is changing (indicated with the color). (I have picked only two variables
-because it would be almost impossible to visualize a five dimensional
+because it would be almost impossible to visualize a four dimensional
 function like $L_\mathrm{MSE}$ even with $y$ and $t$ fixed).
 
 We can see the purple spots on the diagram which represent the minimums or
@@ -489,73 +489,6 @@ therefore, has constant weight and bias, the function will become $y(x) = wx + b
 will be the independent variable again.
 
 
-% \subsection{Not Normalized}
-
-% Another thing that must be done for a model to work is normalization of inputs and outputs.
-% Here is an example, that will explain the importance of normalization:
-
-% I will take learning rate as 0.001, it is 10 times less than I normally would use because
-% this will illustrate the influence of normalization clearer.
-
-% An apartment that is located at 1061 AV Amsterdam has price is 930 000 {\euro} and it has living
-% area of 108 $m^2$. Let $w$ be 8700 and $b$ be 348, those are values that achieve a decent
-% amount of accuracy for this example. The function is:
-
-% \[
-% y(x) = 8700 {\times} x + 348
-% \]
-
-% $x$ is the living area, so it is 108 $m^2$. $y$ is the predicted price:
-
-% \[
-% y(x) = 8700 {\times} 108 + 348 = 939 948 \text{ \euro}
-% \]
-
-% $t$ is the target price, so it is 930 000 {\euro}. Using $t$ and $y$ we can now
-% calculate the loss:
-
-% \[
-% \begin{split}
-% L(x) &= \frac{1}{2}{(y(x) - 930000)} ^ 2 \\
-% \Rightarrow L(108) &= \frac{1}{2}{(939948 - 930000)} ^ 2 = \\
-% &= 4.95 \times 10^{7}
-% \end{split}
-% \]
-
-
-% Now we calculate the gradient decent:
-
-
-% \[
-% \begin{split}
-% {\partial}L/{\partial}w &= (y - t) {\times} x = (939948 - 930000) {\times} 108 = 1074.4 \times 10^{3} \\
-% w &= w - {\partial}L/{\partial}w {\times} \eta = (8700 - 1074.4 \times 10^{3}) {\times} 0.001 = 7625.616 \\
-% {\partial}L/{\partial}b &= (y - t) = (939948 - 930000) = 9.9 \times 10^{3} \\
-% b &= b - {\partial}L/{\partial}b {\times} \eta = (348 - 9.9 \times 10^{3}) {\times} 0.001 = 338.052
-% \end{split}
-% \]
-
-% And calculate the loss again with new weight and bias:
-
-% \[
-% \begin{split}
-% y(108) &= 7625.616 {\times} 108 + 338.052 = \\
-% &= 823 904.58 \text{ \euro} \\
-% L(108) &= \frac{1}{2}{(y - t)} ^ 2 = \frac{1}{2}{(823904.58 - 930000)} ^ 2 = \\
-% &= 562.8 \times 10^{7} \\
-% \end{split}
-% \]
-
-% The new loss is significantly larger than the first one:
-% $4.95 \times 10^{7} < 562.8 \times 10^{7}$
-% Although the gradient descent should have decreased the loss, it overshoot instead.
-% The initial weights and biases were definitely wrong, as the first prediction
-% was around 54 \euro. However, because of the huge inputs - 108 and the target outputs
-% - 930 000, the gradients skyrocketed: $1074.4 \times 10^{3}$, $9.9 \times 10^{3}$. Although the
-% learning rate was small - 0.001, smaller then normal, the weight and bias still overshot. This experiment can be
-% repeated with any other weights and most of the time, the derivative will overshoot and the
-% model will not minimize the loss function and therefore will not learn.
-
 \subsection{Normalization}
 
 Another thing that must be done for a model to work is normalization of inputs
@@ -600,70 +533,6 @@ how the function for $x_1$ looks like:
 \[
 x_1 = \frac{x_{\mathrm{raw}} - 19}{500 - 19}
 \]
-
-
-% I will repeat the same example but with normalized values now, the weight and biases are
-% also chosen so that the function is somewhat accurate:
-
-% \[
-% \begin{split}
-% w &= 0.5 \\
-% b &= -0.03 \\
-% \\
-% x &= 108 \text{ $m^2$} \\
-% t &= 930k \text{ \euro} \\
-% \\
-% x_{\mathrm{norm}} &= (x - x_{\min}) / (x_{\max} - x_{\min}) \\
-% &= (108 - 19) / (500 - 19) = 0.185 \\
-% t_{\mathrm{norm}} &= (t - t_{\min}) / (t_{\max} - t_{\min}) \\
-% &= (930 - 189) / (9850 - 189) = 0.0767
-% \end{split}
-% \]
-
-
-% Since all of the values will be normalized from now on, I will not use the \_norm suffix.
-
-% \[
-% \begin{split}
-% y &= 0.5 {\times} x - 0.03 = 0.5 {\times} 0.185 - 0.03 = 0.0625 \\
-% L &= \frac{1}{2}{(y - t)} ^ 2 = \frac{1}{2}{(0.0625 - 0.0767)} ^ 2 = 1.006 {\times} 10^{-4}
-% \end{split}
-% \]
-
-% \[
-% \begin{split}
-% {\partial}L/{\partial}w &= (y - t) {\times} x = (0.0625 - 0.0767) {\times} 0.185 = -2.62 {\times} 10^{-3} \\
-% w &= w - {\partial}L/{\partial}w {\times} \eta = 0.5 - -0.00262 {\times} 0.1 = 0.50026 \\
-% \\
-% {\partial}L/{\partial}b &= (y - t) = 0. 0625 - 0.0767 = -1.42 {\times} 10^{-2} \\
-% b &= b - {\partial}L/{\partial}b {\times} \eta = -0.03 - -0.0142 {\times} 0.1 = -0.0286
-% \end{split}
-% \]
-
-% \[
-% \begin{split}
-% y &= wx + b = 0.50026 {\times} 0.185 - 0.0286 = 0.064 \\
-% L &= \frac{1}{2}{(y - t)} ^ 2 = \frac{1}{2}{(0.064 - 0.0767)} ^ 2 = 0.809 {\times} 10^{-4}
-% \end{split}
-% \]
-
-
-% As can be seen here the loss decreased from $1.00 {\times} 10^{-4}$ to
-% $0.81 {\times} 10^{-4}$. Normalization allows for a more stable learning process and
-% less overshooting during the gradient descent. Moreover, normalization helps with weights
-% and biases initialization, as we can assume that they are going to be most frequently
-% around -1.0 to 1.0. On the other hand, without normalization the weights might go to
-% thousands like in the last example. The diagram below shows how centered the blue
-% graph (normalized data) to the zero compared to the red graph (not normalized data).
-% Furthermore, the gradient is much less steep for the blue graph, which again shows that
-% the gradient descent will be more smooth and less overshooting.
-
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{orig_vs_norm.png}
-%     \caption{Normalized vs not Normalized}
-% \end{figure}
 
 
 \subsection{Training Process}
@@ -758,7 +627,7 @@ However, this approach might result in incorrect comparison of different losses
 as training set might have more outliers in some cases which would affect MSE loss
 differently than MAE loss. This forced me to instead of training one model, train
 several, each shuffled differently and then compare the mean results with other
-models. Furthemore the shuffling random seeds are synchronized acrros losses. This
+models. Furthemore the shuffling random seeds are synchronized accros losses. This
 improves analytical accuracy of the results I will get.
 
 The mean absolute value accross mutliple models looks like:
@@ -804,17 +673,16 @@ For $\mathrm{MAE}_t$ sd, $\overline{x}$ is the mean value of $\mathrm{MAE}_t$ er
 \subsection{Huber Constant}
 
 As I have mentioned earlier Huber loss requires the constant $\delta$, however
-it is difficult to analytically find it. Therefore I have wrote a script that trains
-this model using huber loss with different $\delta$. I have trained 50 models
-for each huber constant with different shuffles and with the training of 50 epochs.
+it is difficult to analytically find it. Therefore, I have trained models that
+all use Huber loss, but with different Huber constants. For each constant, I have
+trained 100 models with different shuffles, for 100 epochs.
 This is the results I got:
-
 
 
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c|c|c}
-$\delta$ & 0.1 & 0.175 & 0.25 & 0.325 & 0.4 \\
+$\delta$ & 0.5 & 1 & 1.345 & 1.5 & 0.4 \\
 \hline
 $L_{\mathrm{Huber}}$ $(10^{-4})$ & 4.9901 & 4.9066 & 4.8946 & 4.8942 & 4.8961 \\
 \hline
