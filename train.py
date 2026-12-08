@@ -19,12 +19,12 @@ pathdata_2021 = "data/amsterdam_houses_all_distance.csv"
 
 
 readData = DataLoaderCSV(pathdata_2021)
-(x_train, y_train), (x_test, y_test) = readData.load_data(target=TARGET, features=FEATURES)
+(x_train, y_train), (x_test, y_test) = readData.load_data(target=TARGET, features=FEATURES, ratio=0.8)
 
 
 
-LEARNING_RATE = 0.01
-EPOCHS = 100
+LEARNING_RATE = 0.0005
+EPOCHS = 300
 BATCH_SIZE = 1
 
 INPUT_NODES   = len(FEATURES)
@@ -67,4 +67,4 @@ nn.run(x_train, y_train)
 # print(nn.bias[0][0][0])
 
 nn.test(x_test, y_test, readData)
-nn.save(pref=f"{loss_name}_n{HIDDEN_LAYERS}_ep{EPOCHS}_b{BATCH_SIZE}_lr{LEARNING_RATE}")
+# nn.save(pref=f"{loss_name}_n{HIDDEN_LAYERS}_ep{EPOCHS}_b{BATCH_SIZE}_lr{LEARNING_RATE}")

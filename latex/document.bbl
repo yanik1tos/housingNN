@@ -226,6 +226,41 @@
       \verb https://online.stat.psu.edu/stat501/
       \endverb
     \endentry
+    \entry{harvesine}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=253aa631adc333e17870305dd4edd94f}{%
+           family={Veness},
+           familyi={V\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{fullhash}{253aa631adc333e17870305dd4edd94f}
+      \strng{bibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorbibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authornamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorfullhash}{253aa631adc333e17870305dd4edd94f}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Calculate distance and bearing between two latitude/longitude points using haversine formula in JavaScript.}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2019}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
+      \endverb
+      \verb{url}
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
+      \endverb
+    \endentry
     \entry{funda}{online}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=844a9ec76f04096aacc0fd6d8ed9e89e}{%
@@ -465,6 +500,41 @@
       \endverb
       \verb{url}
       \verb https://online.stat.psu.edu/stat501/
+      \endverb
+    \endentry
+    \entry{harvesine}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=253aa631adc333e17870305dd4edd94f}{%
+           family={Veness},
+           familyi={V\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{fullhash}{253aa631adc333e17870305dd4edd94f}
+      \strng{bibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorbibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authornamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorfullhash}{253aa631adc333e17870305dd4edd94f}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Calculate distance and bearing between two latitude/longitude points using haversine formula in JavaScript.}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2019}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
+      \endverb
+      \verb{url}
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
       \endverb
     \endentry
     \entry{funda}{online}{}

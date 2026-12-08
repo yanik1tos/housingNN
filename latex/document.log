@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2026.8.26)  6 DEC 2026 20:37
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2026.8.26)  8 DEC 2026 15:34
  restricted system commands enabled.
 **/home/lenikitos/program/housingNN/latex/document.tex
 (/home/lenikitos/program/housingNN/latex/document.tex
@@ -654,51 +654,70 @@ Package: xparse 2023-10-10 L3 Experimental document command parser
 )
 Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
 ))
-\@quotelevel=\count425
-\@quotereset=\count426
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
 
-(./document.aux)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count425
+\Gm@cntv=\count426
+\c@Gm@tempcnt=\count427
+\Gm@bindingoffset=\dimen157
+\Gm@wd@mp=\dimen158
+\Gm@odd@mp=\dimen159
+\Gm@even@mp=\dimen160
+\Gm@layoutwidth=\dimen161
+\Gm@layoutheight=\dimen162
+\Gm@layouthoffset=\dimen163
+\Gm@layoutvoffset=\dimen164
+\Gm@dimlist=\toks34
+)
+\@quotelevel=\count428
+\@quotereset=\count429
+ (./document.aux)
 \openout1 = document.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 33.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 3
-1.
- (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd
+3.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count427
-\scratchdimen=\dimen157
+\scratchcounter=\count430
+\scratchdimen=\dimen165
 \scratchbox=\box58
-\nofMPsegments=\count428
-\nofMParguments=\count429
-\everyMPshowfont=\toks34
-\MPscratchCnt=\count430
-\MPscratchDim=\dimen158
-\MPnumerator=\count431
-\makeMPintoPDFobject=\count432
-\everyMPtoPDFconversion=\toks35
+\nofMPsegments=\count431
+\nofMParguments=\count432
+\everyMPshowfont=\toks35
+\MPscratchCnt=\count433
+\MPscratchDim=\dimen166
+\MPnumerator=\count434
+\makeMPintoPDFobject=\count435
+\everyMPtoPDFconversion=\toks36
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -708,7 +727,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 31.
+Package hyperref Info: Link coloring OFF on input line 33.
 
 (./document.out) (./document.out)
 \@outlinefile=\write4
@@ -751,14 +770,49 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'document.bbl' found.
 
 (./document.bbl)
-Package biblatex Info: Reference section=0 on input line 31.
-Package biblatex Info: Reference segment=0 on input line 31.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 34.
+Package biblatex Info: Reference section=0 on input line 33.
+Package biblatex Info: Reference segment=0 on input line 33.
 
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+*geometry* verbose mode - [ preamble ] result:
+* driver: luatex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(81.94394pt, 433.62pt, 81.94394pt)
+* v-part:(T,H,B)=(106.75473pt, 578.15999pt, 160.13213pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=433.62pt
+* \textheight=578.15999pt
+* \oddsidemargin=9.67395pt
+* \evensidemargin=9.67395pt
+* \topmargin=-2.51526pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -766,400 +820,190 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2]
-<../images/input3.jpg, id=164, 1091.07625pt x 922.44624pt>
-File: ../images/input3.jpg Graphic file (type jpg)
-<use ../images/input3.jpg>
-Package luatex.def Info: ../images/input3.jpg  used on input line 88.
-(luatex.def)             Requested size: 241.49895pt x 204.16336pt.
- [3<../images/input3.jpg>]
-<../images/desmos-mse.png, id=176, 1005.7575pt x 1000.73875pt>
+<../images/desmos-mse.png, id=182, 1005.7575pt x 1000.73875pt>
 File: ../images/desmos-mse.png Graphic file (type png)
 <use ../images/desmos-mse.png>
-Package luatex.def Info: ../images/desmos-mse.png  used on input line 161.
-(luatex.def)             Requested size: 137.9979pt x 137.30806pt.
- [4]
-<../images/desmos-mae.png, id=186, 1002.74625pt x 1003.75pt>
+Package luatex.def Info: ../images/desmos-mse.png  used on input line 164.
+(luatex.def)             Requested size: 173.44534pt x 172.56654pt.
+ [3]
+<../images/desmos-mae.png, id=195, 1002.74625pt x 1003.75pt>
 File: ../images/desmos-mae.png Graphic file (type png)
 <use ../images/desmos-mae.png>
-Package luatex.def Info: ../images/desmos-mae.png  used on input line 195.
-(luatex.def)             Requested size: 137.9979pt x 138.13475pt.
- [5<../images/desmos-mse.png><../images/desmos-mae.png>]
-<../images/desmos-huber.png, id=200, 1003.75pt x 1002.74625pt>
+Package luatex.def Info: ../images/desmos-mae.png  used on input line 198.
+(luatex.def)             Requested size: 173.44534pt x 173.60654pt.
+ [4<../images/desmos-mse.png>]
+[5<../images/desmos-mae.png>]
+<../images/desmos-huber.png, id=216, 1003.75pt x 1002.74625pt>
 File: ../images/desmos-huber.png Graphic file (type png)
 <use ../images/desmos-huber.png>
-Package luatex.def Info: ../images/desmos-huber.png  used on input line 257.
-(luatex.def)             Requested size: 137.9979pt x 137.8589pt.
- [6] [7<../images/desmos-huber.png>]
-<../images/graph_jumps_dots_labels.png, id=221, 722.7pt x 578.16pt>
+Package luatex.def Info: ../images/desmos-huber.png  used on input line 260.
+(luatex.def)             Requested size: 173.44534pt x 173.26462pt.
+<../images/graph_jumps_dots_labels.png, id=219, 722.7pt x 578.16pt>
 File: ../images/graph_jumps_dots_labels.png Graphic file (type png)
 <use ../images/graph_jumps_dots_labels.png>
 Package luatex.def Info: ../images/graph_jumps_dots_labels.png  used on input l
-ine 318.
-(luatex.def)             Requested size: 169.0519pt x 135.24126pt.
-<../images/graph_weight_bias_loss_sharp.png, id=222, 722.7pt x 578.16pt>
+ine 307.
+(luatex.def)             Requested size: 346.89731pt x 277.51364pt.
+ [6<../images/desmos-huber.png>]
+<../images/graph_weight_bias_loss_sharp.png, id=230, 722.7pt x 578.16pt>
 File: ../images/graph_weight_bias_loss_sharp.png Graphic file (type png)
 <use ../images/graph_weight_bias_loss_sharp.png>
 Package luatex.def Info: ../images/graph_weight_bias_loss_sharp.png  used on in
-put line 324.
-(luatex.def)             Requested size: 169.0519pt x 135.24126pt.
- [8<../images/graph_jumps_dots_labels.png><../images/graph_weight_bias_loss_shar
-p.png>] [9] [10] [11] [12] [13] [14] [15]
-! Missing $ inserted.
-<inserted text> 
-$
-l.708 MSE & 5.69 {\times} 10^
-                           {-4} & 156.66 & 22.17 \\
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<template> \unskip \hfil }
-               \hskip \tabcolsep \hskip -.5\arrayrulewidth \vrule width\arrayru
-l.708 MSE & 5.69 {\times} 10^{-4} &
-                                  156.66 & 22.17 \\
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-$
-l.708 MSE & 5.69 {\times} 10^{-4} &
-                                  156.66 & 22.17 \\
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-}
-l.708 MSE & 5.69 {\times} 10^{-4} &
-                                  156.66 & 22.17 \\
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing $ inserted.
-<inserted text> 
-$
-l.710 MAE & 7.75 {\times} 10^
-                           {-4} & 190.11 & 27.5 \\
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<template> \unskip \hfil }
-               \hskip \tabcolsep \hskip -.5\arrayrulewidth \vrule width\arrayru
-l.710 MAE & 7.75 {\times} 10^{-4} &
-                                  190.11 & 27.5 \\
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-$
-l.710 MAE & 7.75 {\times} 10^{-4} &
-                                  190.11 & 27.5 \\
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-}
-l.710 MAE & 7.75 {\times} 10^{-4} &
-                                  190.11 & 27.5 \\
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing $ inserted.
-<inserted text> 
-$
-l.712 Huber & 5.4 {\times} 10^
-                            {-4} & 153.8 & 21.96 \\
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<template> \unskip \hfil }
-               \hskip \tabcolsep \hskip -.5\arrayrulewidth \vrule width\arrayru
-l.712 Huber & 5.4 {\times} 10^{-4} &
-                                   153.8 & 21.96 \\
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-$
-l.712 Huber & 5.4 {\times} 10^{-4} &
-                                   153.8 & 21.96 \\
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-}
-l.712 Huber & 5.4 {\times} 10^{-4} &
-                                   153.8 & 21.96 \\
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-[16] [17] [18] [19]
-Overfull \hbox (2.4589pt too wide) in paragraph at lines 864--881
-\TU/lmr/m/n/10 I have suc-cess-fully learned the the-ory be-hind linear-regressi
-on mod-els and trained
- []
-
-[20] [21]
-Overfull \hbox (2.88663pt too wide) in paragraph at lines 885--885
-[][]\TU/lmr/m/n/10 Alake, R. (2023). \TU/lmr/m/it/10 Loss func-tions in ma-chine
- learn-ing ex-plained\TU/lmr/m/n/10 . Re-trieved Novem-
- []
-
-[22]
-Overfull \hbox (44.81998pt too wide) in paragraph at lines 894--914
+put line 326.
+(luatex.def)             Requested size: 346.89731pt x 277.51364pt.
+ [7<../images/graph_jumps_dots_labels.png>] [8<../images/graph_weight_bias_loss_
+sharp.png>]
+[9] [10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20] [21]
+Overfull \hbox (80.08998pt too wide) in paragraph at lines 1023--1043
 []\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-v
-an-spilbergenstraat-
+an-spilbergenstraat-14-1/44452060/,450000,1057
  []
 
 
-Overfull \hbox (16.4089pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 14-1/44452060/,450000,1057 RG Am-s-ter-dam,52,120,4,2,1,1924,3.52
-90826862522695
+Overfull \hbox (48.89998pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 s-ter-dam,63,70,3,2,1,2028,3.3291910453427476 https://www.funda.n
+l/en/de-tail/koop/am-s-ter-dam/appartement-
  []
 
 
-Overfull \hbox (59.14998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-app
-artement-bouwnummer-
+Overfull \hbox (24.2289pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 groen-van-prinstererstraat-1-c/43354754/,700000,1051 ED Am-s-ter-
+dam,78,90,4,3,1,1904,2.90840976332395
  []
 
 
-Overfull \hbox (62.90889pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 246-bouwnr-246/43241250/,557722,1019 AK Am-s-ter-dam,63,70,3,2,1,
-2028,3.3291910453427476
- []
-
-
-Overfull \hbox (55.45998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-gro
-en-van-prinstererstraat-
- []
-
-
-Overfull \hbox (8.92998pt too wide) in paragraph at lines 894--914
+Overfull \hbox (40.86998pt too wide) in paragraph at lines 1023--1043
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-jod
-enbreestraat-
+enbreestraat-116/44402894/,575000,1011
  []
 
 
-Overfull \hbox (16.2089pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 116/44402894/,575000,1011 NS Am-s-ter-dam,76,160,3,2,1,1967,0.164
-89635585843254
+Overfull \hbox (110.5289pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 ter-dam/appartement-nieuwe-prinsengracht-66-f/44411499/,725000,10
+18 VT Am-s-ter-dam,73,90,3,2,1,1891,0.5250307767661186
  []
 
 
-Overfull \hbox (33.08998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-nie
-uwe-prinsengracht-
- []
-
-
-Overfull \hbox (9.2589pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 66-f/44411499/,725000,1018 VT Am-s-ter-dam,73,90,3,2,1,1891,0.525
-0307767661186
- []
-
-
-Overfull \hbox (1.06998pt too wide) in paragraph at lines 894--914
+Overfull \hbox (88.16998pt too wide) in paragraph at lines 1023--1043
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-cat
-harina-van-
+harina-van-rennesstraat-1-3/80865022/,825000,1077
  []
 
 
-Overfull \hbox (71.3689pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 rennesstraat-1-3/80865022/,825000,1077 KW Am-s-ter-dam,109,120,4,
-3,1,1956,3.361108507056456
+Overfull \hbox (93.7889pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 ter-dam/appartement-sarphatistraat-45-c/44420367/,2270000,1018 EW
+ Am-s-ter-dam,160,90,5,4,1,1803,0.7578746398819639
  []
 
 
-Overfull \hbox (2.59998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-sar
-phatistraat-
- []
-
-
-Overfull \hbox (23.0089pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 45-c/44420367/,2270000,1018 EW Am-s-ter-dam,160,90,5,4,1,1803,0.7
-578746398819639
- []
-
-
-Overfull \hbox (3.30998pt too wide) in paragraph at lines 894--914
+Overfull \hbox (35.24998pt too wide) in paragraph at lines 1023--1043
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-zee
-burgerkade-
+burgerkade-588/80879881/,625000,1019
  []
 
 
-Overfull \hbox (13.0089pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 588/80879881/,625000,1019 HR Am-s-ter-dam,77,210,3,2,1,1990,2.688
-0432367673266
+Overfull \hbox (115.62889pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 ter-dam/appartement-appartement-bouwnr-478/43040952/,720000,1025 WL Am-s-ter-dam,118,50,4,3,1,2020,3.3330363961161567
  []
 
 
-Overfull \hbox (32.76997pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-app
-artement-bouwnr-
- []
-
-
-Overfull \hbox (14.6789pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 478/43040952/,720000,1025 WL Am-s-ter-dam,118,50,4,3,1,2020,3.333
-0363961161567
- []
-
-
-Overfull \hbox (113.61998pt too wide) in paragraph at lines 894--914
+Overfull \hbox (24.99998pt too wide) in paragraph at lines 1023--1043
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-luz
 acstraat-5-h/44460365/,1075000,1051
  []
 
 
-Overfull \hbox (13.77888pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 JB Am-s-ter-dam,110,120,5,4,1,1927,2.67572661197875 https://www.f
-unda.nl/en/de-
+Overfull \hbox (69.3089pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 dam/appartement-city-lofts-bouwnr-17/44467389/,439417,1095 PG Am-
+s-ter-dam,51,30,2,1,1,2027,3.922587009907094
  []
 
 
-Overfull \hbox (5.48999pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-city-lofts-bouwnr-17/44467389/
-,439417,1095
+Overfull \hbox (20.01999pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-vee
+rstraat-16-1/43308493/,600000,1075
  []
 
 
-Overfull \hbox (11.21889pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 PG Am-s-ter-dam,51,30,2,1,1,2027,3.922587009907094 https://www.fu
-nda.nl/en/de-
+Overfull \hbox (5.52888pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 ST Am-s-ter-dam,63,275,4,2,1,1912,3.7328415044309105 https://www.
+funda.nl/en/de-tail/koop/am-s-ter-
  []
 
 
-Overfull \hbox (4.33998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 Am-s-ter-dam,63,275,4,2,1,1912,3.7328415044309105 https://www.fun
-da.nl/en/de-
+Overfull \hbox (62.5789pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 dam/appartement-oudeschans-17-2/80831296/,550000,1011 KR Am-s-ter
+-dam,74,275,2,1,1,1824,0.7655211122551681
  []
 
 
-Overfull \hbox (5.64pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-oudeschans-17-2/80831296/,5500
-00,1011 KR
+Overfull \hbox (8.56998pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-kle
+iburg-607/44481440/,335000,1104
  []
 
 
-Overfull \hbox (4.33998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 Am-s-ter-dam,74,275,2,1,1,1824,0.7655211122551681 https://www.fun
-da.nl/en/de-
+Overfull \hbox (62.6489pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 dam/appartement-ladogameerhof-189/43342659/,450000,1060 RE Am-s-t
+er-dam,72,90,3,2,1,1999,8.534226873138111
  []
 
 
-Overfull \hbox (9.4589pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-kleiburg-607/44481440/,335000,
-1104 EA Am-
+Overfull \hbox (9.65997pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-lut
+onhof-465/44419943/,395000,1043
  []
 
 
-Overfull \hbox (37.12997pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 s-ter-dam,69,90,4,3,1,2016,7.316545781961656 https://www.funda.nl
-/en/de-tail/koop/am-
+Overfull \hbox (51.6189pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 dam/appartement-griftstraat-6-1/80857409/,450000,1079 ZA Am-s-ter
+-dam,54,160,2,1,1,1936,2.7887945123300275
  []
 
 
-Overfull \hbox (20.93997pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 dam,72,90,3,2,1,1999,8.534226873138111 https://www.funda.nl/en/de
--tail/koop/am-
+Overfull \hbox (93.05997pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-lif
+tado-urban-80-95-bouwnr-525/43206231/,564000,1064
  []
 
 
-Overfull \hbox (141.26889pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 s-ter-dam/appartement-lutonhof-465/44419943/,395000,1043 EG Am-s-
-ter-dam,46,70,2,1,1,2020,4.996493734601094
- []
-
-
-Overfull \hbox (104.48997pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-gri
-ftstraat-6-1/80857409/,450000,1079
- []
-
-
-Overfull \hbox (20.16888pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 ZA Am-s-ter-dam,54,160,2,1,1,1936,2.7887945123300275 https://www.
-funda.nl/en/de-
- []
-
-
-Overfull \hbox (56.03998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-liftado-urban-80-95-bouwnr-525
-/43206231/,564000,1064
- []
-
-
-Overfull \hbox (6.13889pt too wide) in paragraph at lines 894--914
+Overfull \hbox (71.52888pt too wide) in paragraph at lines 1023--1043
 \TU/lmr/m/n/10 AB Am-s-ter-dam,80,50,3,2,1,2028,4.79882789073355 https://www.fun
-da.nl/en/de-
+da.nl/en/de-tail/koop/am-s-ter-dam/appartement-
  []
 
 
-Overfull \hbox (13.8pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-emmastraat-32-k/43130695/,3350
-000,1075 HV
+Overfull \hbox (124.3989pt too wide) in paragraph at lines 1023--1043
+\TU/lmr/m/n/10 emmastraat-32-k/43130695/,3350000,1075 HV Am-s-ter-dam,300,275,4,
+6,1,1921,2.8477699579495637 https://www.funda.nl/en/de-
  []
 
 
-Overfull \hbox (9.33998pt too wide) in paragraph at lines 894--914
-\TU/lmr/m/n/10 Am-s-ter-dam,300,275,4,6,1,1921,2.8477699579495637 https://www.fu
-nda.nl/en/de-
- []
-
-
-Overfull \hbox (9.97pt too wide) in paragraph at lines 894--914
+Overfull \hbox (158.3789pt too wide) in paragraph at lines 1023--1043
 \TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-jozef-israelskade-89-2/4332892
-7/,850000,1073
+7/,850000,1073 RB Am-s-ter-dam,113,160,6,4,1,1923,2.061875592256622 
  []
 
-[23] [24] [25] (./document.aux)
+[22] [23] (./document.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `document.out' has not changed.
-(rerunfilecheck)             Checksum: 53641032621672BF307FFD351F66FED4;4844.
+(rerunfilecheck)             Checksum: C676D6C29D9D0AD9C9B54157165BA341;5098.
 Package logreq Info: Writing requests to 'document.run.xml'.
 
 \openout1 = document.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 19013 strings out of 476553
+ 19497 strings out of 476553
  125161,1977958 words of node,token memory allocated
- 710 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 37 attribute, 67 glue_spec
-, 37 attribute_list, 1 write, 3 pdf_action nodes
-   avail lists: 2:463,3:228,4:38,5:346,6:26,7:5627,8:67,9:705,10:23,11:371
- 40564 multiletter control sequences out of 65536+600000
+ 700 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 36 attribute, 67 glue_spec
+, 36 attribute_list, 1 write, 2 pdf_action nodes
+   avail lists: 2:750,3:262,4:40,5:349,6:31,7:6254,8:67,9:703,10:10,11:413
+ 41040 multiletter control sequences out of 65536+600000
  63 fonts using 4269343 bytes
  72i,20n,78p,720b,5050s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/texm
@@ -1177,10 +1021,10 @@ y10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/sh
 are/texlive/texmf-dist/fonts/type1/public/eurosym/feymr10.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on document.pdf (25 pages, 1037932 bytes).
+Output written on document.pdf (23 pages, 961284 bytes).
 
-PDF statistics: 409 PDF objects out of 1000 (max. 8388607)
- 341 compressed objects within 4 object streams
- 84 named destinations out of 1000 (max. 131072)
- 289 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 413 PDF objects out of 1000 (max. 8388607)
+ 348 compressed objects within 4 object streams
+ 85 named destinations out of 1000 (max. 131072)
+ 313 words of extra memory for PDF output out of 10000 (max. 100000000)
 

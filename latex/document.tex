@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass[10pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{graphicx, float}
@@ -11,6 +11,8 @@
     backend=biber,
     style=apa
 ]{biblatex}
+
+\usepackage[a4paper, total={6in, 8in}]{geometry}
 
 \addbibresource{references.bib}
 \graphicspath{{../images/}}
@@ -83,17 +85,18 @@ relationships between multiple independent variables, \cite{psu_slr}. In this ca
 I will use linear regression to predict a dependent output variable, assuming that
 the function that connects independent and dependent variables is linear.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{input3.jpg}
-    \caption{Model Representation}
-\end{figure}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.5\textwidth]{input3.jpg}
+%     \caption{Model Representation}
+% \end{figure}
 
-This is the structure of the linear regression model I will be using. It consists
-of independent variables $x_1$, $x_2$, $x_3$ called inputs and a dependent variable $y$
+My linear regression model consists independent variables $x_1$, $x_2$, $x_3$ called inputs
+and a dependent variable $y$
 called ouput. Inputs describe features of a particular apartment: $x_1$ represents the
 living area, $x_2$ is the construction year and $x_3$ represents the distance between
-the apartment and the center of Amsterdam. The output $y$ is the price of the apartment.
+the apartment and the center of Amsterdam. The distance is calculated using Harvesine formula,
+which I took from \cite{harvesine}. The output $y$ is the price of the apartment.
 
 A linear function that has three inputs should have three slopes, which in machine
 learning are called weights $w_n$, where $w_n$ is the weight of $x_n$. Weights are constants
@@ -298,8 +301,17 @@ specifically.
 
 \subsubsection{Visualize}
 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graph_jumps_dots_labels.png}
+    \caption{Model Representation}
+\end{figure}
+
+
+
 Gradient descent is the what calculates a particular weight or bias during the
-machine learning. As shown on the diagram below, we could plot the loss function,
+machine learning. As shown on the diagram, we could plot the loss function,
 in this case MSE is used, and drop the weight on a random point. Now, after calculating
 the gradient of the loss function we could change the weight in the correct direction
 to get closer to the local minimum. On this example only one weight varies, and
@@ -309,22 +321,39 @@ all will be adjusted to approach the minimum of the function simultaneously.
 
 
 
-
 \begin{figure}[H]
     \centering
-
-    \begin{minipage}{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{graph_jumps_dots_labels.png}
-        \caption{Gradient Descent}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{graph_weight_bias_loss_sharp.png}
-        \caption{Contour Map}
-    \end{minipage}
+    \includegraphics[width=0.8\textwidth]{graph_weight_bias_loss_sharp.png}
+    \caption{Contour Map}
 \end{figure}
+
+
+
+% \begiN{graphi}
+%         \centering
+%         \includegraphics[width=\textwidth]{}
+%         \caption{Gradient Descent}
+
+% \begin{figure}{0.49\textwidth}
+
+
+%     \centering
+%     \includegraphics[width=\textwidth]{graph_weight_bias_loss_sharp.png}
+%     \caption{Contour Map}
+% \end{minipage}
+
+
+% \begin{figure}[H]
+%     \centering
+
+%     \begin{minipage}{0.49\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{graph_jumps_dots_labels.png}
+%         \caption{Gradient Descent}
+%     \end{minipage}
+%     \hfill
+
+% \end{figure}
 
 
 
@@ -460,9 +489,7 @@ h = h - \frac{\partial L}{\partial h} \times \eta
 \end{equation}
 
 $\eta$ is usually somewhere around 0.1 to 0.001. This is done to every weight/bias
-bias during the machine learning process. For this paper I will use $\eta = 0.01$,
-because during testing this learning rate had stable results compared to 0.1, 0.001.
-So for example, this would be the formula
+bias during the machine learning process. So for example, this would be the formula
 for the first weight changing with learning rate $\eta$ of 0.01, using MSE loss:
 
 
@@ -670,28 +697,130 @@ how spread out values are in a dataset; and min and max values of $\mathrm{MAE}_
 For $\mathrm{MAE}_t$ sd, $\overline{x}$ is the mean value of $\mathrm{MAE}_t$ errors.
 
 
-\subsection{Huber Constant}
+\subsection{Learning Rate}
+
+
+I have tried to train the models with the same learning rate of $0.01$. Just to
+see how well they perform for now. I have used 100 random shuffles with 100 epochs
+of training.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c}
+& Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}$ (\%) \\
+\hline
+MSE & 5.69 & 156.66 & 22.17 \\
+\hline
+MAE & 7.75 & 190.11 & 27.5 \\
+\hline
+Huber ($\delta=0.1$) & 5.4 & 153.8 & 21.96 \\
+\end{tabular}
+\end{table}
+
+
+MAE loss performed really bad, while MSE and Huber were really close. I thought
+that the reason MAE loss performed that poorly is not because of the loss itself,
+but maybe because my assumption that using the same learning rate for each loss is
+fair. Therefore, I began testing different learning rates for each loss function to
+adjust it specifically.
+
+The Learning Rate $\eta$ should be adjusted for different loss functions,
+otherwise comparison would be inaccurate. The number of epochs and the learning
+rate have an inverse relationship. Decreasing learning rate, means smaller steps
+which is good for improving final results precision, however the model will take
+longer to train. I have found sweet spots for every loss function.
+
+
+\subsubsection{MSE}
+
+
+Doing 100 shuffles with 100 epochs is taking really long. Furthermore, 100 epochs
+would probably not enough if I decide to lower the learing rate. Therefore, I decided
+to cut the number of shuffles to 20 and increase number of epochs to 200. For this part
+of experiment.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c|c|c}
+$\eta$ & 0.005 & 0.001 & 0.0005 & 0.0001 & 0.00005 \\
+\hline
+$L_{\mathrm{MSE}}$ $(10^{-4})$ & 5.008 & 4.988 & 4.977 & 5.186 & 46.258 \\
+\hline
+$MAE_{\mathrm{norm}}$ (k\euro) & 151.07 & 150.15 & 149.10 & 148.29 & 621.36 \\
+\end{tabular}
+\end{table}
+
+
+For MSE I have found it efficient to use $\eta = 0.0001$. It has the lowest
+loss, therefore it would likely have an even lower $MAE_{\mathrm{norm}}$, with
+more shuffles.
+
+\subsubsection{MAE}
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c|c}
+$\eta$ & 0.005 & 0.001 & 0.0005 & 0.0001 \\
+\hline
+$L_{\mathrm{MSE}}$ $(10^{-4})$ & 6.19 & 6.284 & 6.326 & 20.196 \\
+\hline
+$MAE_{\mathrm{norm}}$ (k\euro) & 147.88 & 134.35 & 132.43 & 293.53 \\
+\end{tabular}
+\end{table}
+
+
+Here I believe that $\eta = 0.0005$ would be most efficient with $MAE_{\mathrm{norm}}$.
+
+
+
+\subsubsection{Huber}
+
 
 As I have mentioned earlier Huber loss requires the constant $\delta$, however
-it is difficult to analytically find it. Therefore, I have trained models that
-all use Huber loss, but with different Huber constants. For each constant, I have
-trained 100 models with different shuffles, for 100 epochs.
-This is the results I got:
+it is difficult to analytically find it. Therefore, I have trained models that use
+Huber loss with different huber constants and learning rates.
 
 
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c|c|c}
-$\delta$ & 0.5 & 1 & 1.345 & 1.5 & 0.4 \\
+$\eta$ & Huber Constant ($\delta$) & 0.1 & 0.5 & 1 & 1.345 \\
 \hline
-$L_{\mathrm{Huber}}$ $(10^{-4})$ & 4.9901 & 4.9066 & 4.8946 & 4.8942 & 4.8961 \\
+0.005   & $L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.232 & 4.201 & 4.206 & 4.206 \\
 \hline
-$MAE_{\mathrm{norm}}$ (k\euro) & 138.68 & 144.58 & 147.46 & 149.56 & 150.53 \\
+0.005   & $MAE_{\mathrm{norm}}$ (k\euro) & 135.42 & 148.48 & 149.23 & 149.23 \\
+\hline
+0.001   & $L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.325 & 4.189 & 4.193 & 4.193 \\
+\hline
+0.001   & $MAE_{\mathrm{norm}}$ (k\euro) & 132.96 & 146.92 & 147.78 & 147.78 \\
+\hline
+0.0005  & $L_{\mathrm{MSE}}$ $(10^{-4})$ & 6.836 & 4.406 & 4.362 & 4.36 \\
+\hline
+0.0005  & $MAE_{\mathrm{norm}}$ (k\euro) & 161.62 & 141.15 & 141.82 & 141.82 \\
 \end{tabular}
 \end{table}
 
 
-I will use $\delta = 0.1$ as it has the lowest $MAE_{\mathrm{norm}}$.
+Since $\delta = 0.1, 0.5$ worked so well in terms of $MAE_{\mathrm{norm}}$,
+I have to test more values around them. The learning rate I will be using is
+0.001.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c|c|c}
+Huber Constant ($\delta$) & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\hline
+$L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.154 & 4.027 & 4.014 & 4.013 & 4.014 \\
+\hline
+$MAE_{\mathrm{norm}}$ (k\euro) & 133.76 & 140.63 & 143.83 & 146.55 & 146.55 \\
+\end{tabular}
+\end{table}
+
+
+The final $\delta$ is think is the best is 0.1. As it has the best $MAE_{\mathrm{norm}}$.
 
 
 \subsection{Results}
@@ -703,13 +832,13 @@ Finally everything is set up. I have trained 100 models with each loss function 
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c}
-& mean loss & $\mathrm{MAE}_t$ & $\mathrm{MAPE}$ \\
+& Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}$ (\%) \\
 \hline
-MSE & 5.69 {\times} 10^{-4} & 156.66 & 22.17 \\
+MSE & 5.69 & 156.66 & 22.17 \\
 \hline
-MAE & 7.75 {\times} 10^{-4} & 190.11 & 27.5 \\
+MAE & 7.75 & 190.11 & 27.5 \\
 \hline
-Huber & 5.4 {\times} 10^{-4} & 153.8 & 21.96 \\
+Huber & 5.4 & 153.8 & 21.96 \\
 \end{tabular}
 \end{table}
 

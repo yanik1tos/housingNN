@@ -1,18 +1,17 @@
 # Fdb version 4
-["biber document"] 1796475735.87093 "document.bcf" "document.bbl" "document" 1796585845.04748 0
-  "document.bcf" 1796585844.8942 133377 8e6e948190e0f2a85d82d672d24c9769 "lualatex"
-  "references.bib" 1795369389.70729 1932 aedb7ef6f46926864c409f78042e5f34 ""
+["biber document"] 1796740122.06635 "document.bcf" "document.bbl" "document" 1796740465.51508 0
+  "document.bcf" 1796740465.35103 133441 5ebe220f8e9f8afbfa786d5ae70891e6 "lualatex"
+  "references.bib" 1796740039.26774 2227 2650e99066f871253607ff556550d345 ""
   (generated)
   "document.bbl"
   "document.blg"
   (rewritten before read)
-["lualatex"] 1796585842.63819 "/home/lenikitos/program/housingNN/latex/document.tex" "document.pdf" "document" 1796585845.04779 2
+["lualatex"] 1796740463.24859 "/home/lenikitos/program/housingNN/latex/document.tex" "document.pdf" "document" 1796740465.5154 0
   "../images/desmos-huber.png" 1796474964.86058 144965 b673efb7daaeaf01d87dac8a8ed3df5a ""
   "../images/desmos-mae.png" 1796474884.2343 138021 473832e642ed1bf0386c5a3bde9606b6 ""
   "../images/desmos-mse.png" 1796390217.48979 140598 55624e0daedea95b7ae2a5373baf56e7 ""
   "../images/graph_jumps_dots_labels.png" 1786214293.82188 161060 6e67cae9758e81ffdeac90ace37c5663 ""
   "../images/graph_weight_bias_loss_sharp.png" 1786221070.20983 145764 11d6a3b3b3b12fb5ad97d0e040c13b6a ""
-  "../images/input3.jpg" 1786359843.79912 79207 5064567ead7472459631a47b0fad9fc5 ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1796385984.38081 128392 cc9893d1631ce94f31c1896bb041be89 ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-italic.luc" 1796385985.34991 136294 b20655adeff86618736b3a30e93973df ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-regular.luc" 1796385983.47473 127309 677951b359b90ddbfa3eb54f696122f6 ""
@@ -22,7 +21,7 @@
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman5-regular.luc" 1796385984.57483 125949 77481c3f38dbf8f1d1c3d431f8f2c5f7 ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman7-regular.luc" 1796385984.48982 128357 7927b6e898300280eee1561ad78bd0e8 ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1796385983.40272 270398 b70a5d04fe013162251133586384cb2a ""
-  "/home/lenikitos/program/housingNN/latex/document.tex" 1796585842.54429 37605 5fb66e833ede01f2675134b199da312f ""
+  "/home/lenikitos/program/housingNN/latex/document.tex" 1796740458.35003 41128 cb3117fa76049e234c8e7aaf74eadc2d ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -68,6 +67,7 @@
   "/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty" 1576625223 8371 9d55b8bd010bc717624922fb3477d92e ""
   "/usr/share/texlive/texmf-dist/tex/generic/iftex/ifpdf.sty" 1572645307 480 5778104efadad304ced77548ca2184b1 ""
   "/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty" 1644112042 7237 bdd120a32c8fdb4b433cf9ca2e7cd98a ""
+  "/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty" 1572645307 1057 525c2192b5febbd8c1f662c9468335bb ""
   "/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty" 1575499628 8356 7bbb2c2373aa810be568c29e333da8ed ""
   "/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty" 1576625065 31769 002a487f55041f8e805cfbf6385ffd97 ""
   "/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty" 1576878844 5412 d5a2436094cd7be85769db90f29250a6 ""
@@ -124,6 +124,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty" 1601931149 46845 3b58f70c6e861a13d927bff09d35ecbc ""
   "/usr/share/texlive/texmf-dist/tex/latex/eurosym/eurosym.sty" 1137110118 3028 8faeef64adee9b964b5e7f5e45921024 ""
   "/usr/share/texlive/texmf-dist/tex/latex/float/float.sty" 1137110151 6749 16d2656a1984957e674b149555f1ea1d ""
+  "/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty" 1578002852 41601 9cf6c5257b1bc7af01a58859749dd37a ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg" 1459978653 1213 620bba36b25224fa9b7e1ccb4ecb76fd ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def" 1663965824 19478 ff26a264ed286e649e9023efac2574b2 ""
@@ -204,11 +205,11 @@
   "/usr/share/texmf/fonts/opentype/public/lm/lmroman17-regular.otf" 1255129361 110248 1d75fdc9dbe45e70de83ff6cc79a81c9 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1786213320.18004 128028 f533b797fba58d231669ea19e894e23e ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1787731205 12242074 72863c729c7c6877b094f599863ba4c9 ""
-  "document.aux" 1796585844.8932 7557 1b4a18f776fc74c9a84d73b6534ba28c "lualatex"
-  "document.bbl" 1796475736.41393 18994 a6fafa834ca11fb22ff20d1db905cbc1 "biber document"
-  "document.out" 1796585844.8932 4844 53641032621672bf307ffd351f66fed4 "lualatex"
-  "document.run.xml" 1796585844.89596 2490 8895861067536f710c5916160b895b8f "lualatex"
-  "document.tex" 1796585842.54429 37605 5fb66e833ede01f2675134b199da312f ""
+  "document.aux" 1796740465.34903 8022 9af515c1ea10a35f6024d7fe7a87d76a "lualatex"
+  "document.bbl" 1796740122.59052 21782 db62df4b2ea030be648cd789066e765d "biber document"
+  "document.out" 1796740465.35003 5098 c676d6c29d9d0ad9c9b54157165ba341 "lualatex"
+  "document.run.xml" 1796740465.35212 2490 8895861067536f710c5916160b895b8f "lualatex"
+  "document.tex" 1796740458.35003 41128 cb3117fa76049e234c8e7aaf74eadc2d ""
   (generated)
   "document.aux"
   "document.bcf"
