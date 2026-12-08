@@ -60,7 +60,9 @@ distance from the center of Amsterdam as my independent variables. Gradient desc
 loss functions to figure out the direction and magnitude of how the model must be adjusted
 to predict the output more accurately. I will be comparing three loss functions: MSE (mean
 squared error), MAE (mean absolute error) and Huber's, to analyse and experimentally suggest
-which method would be the most efficient for my case.
+which method would be the most efficient for my case. To compare the methods, and analyse the
+accuracy of them, I will use Mean Absolute Error. Therefore, the method that on average
+will result in a closer prediction to the actual house price will be the more accurate.
 
 There is another way of finding parameters for a linear-regression model that is called
 ordinary least squares (OLS), and the reason I am using gradient descent is that in this
@@ -99,7 +101,7 @@ the apartment and the center of Amsterdam. The distance is calculated using Harv
 which I took from \cite{harvesine}. The output $y$ is the price of the apartment.
 
 A linear function that has three inputs should have three slopes, which in machine
-learning are called weights $w_n$, where $w_n$ is the weight of $x_n$. Weights are constants
+learning are called weights $w_i$, where $w_i$ is the weight of $x_i$. Weights are constants
 that are used to create the linear function. However, a linear function also requires
 a y-intercept, which in machine learning is called a bias $b$. The whole function of y
 looks like:
@@ -472,8 +474,8 @@ weight/bias we could just subtract the derivative from the weight:
 
 \[
 \begin{split}
-\text{let } h &= \text{weight $w_n$ or bias $b$} \\
-h &= h - \frac{\partial L}{\partial h}
+\text{let } p &= \text{a parameter (weight $w_i$ or bias $b$)} \\
+p^{(k + 1)} &= p^{(k)} - \frac{\partial L}{\partial p^{(k)}}
 \end{split}
 \]
 
@@ -484,7 +486,7 @@ multiplied by it to ensure that the steps are small and thereby reduce overshoot
 formula for weight change becomes:
 
 \begin{equation}
-h = h - \frac{\partial L}{\partial h} \times \eta
+p^{(k + 1)} = p^{(k)} - \frac{\partial L}{\partial p^{(k)}} \times \eta
 \label{eq:wb_change}
 \end{equation}
 
@@ -495,8 +497,8 @@ for the first weight changing with learning rate $\eta$ of 0.01, using MSE loss:
 
 \[
 \begin{split}
-w_1 &= w_1 - \frac{\partial L}{\partial w_1} \times 0.01 \\
-w_1 &= w_1 - (y - t) \times x_1 \times 0.01
+w_1^{(k + 1)} &= w_1^{(k)} - \frac{\partial L}{\partial w_1^{(k)}} \times 0.01 \\
+w_1^{(k + 1)} &= w_1^{(k)} - (y - t) \times x_1 \times 0.01
 \end{split}
 \]
 
@@ -534,7 +536,7 @@ are the minimum and maximum values of the same type in the dataset; $x_{\mathrm{
 is the normalized value in the range 0 - 1.
 
 
-This is done for every input: price, living area and distance, and the ouput: the
+This is done for every input: living area, construction year and distance, and the ouput: the
 price of the apartment.
 Normalization will ensure that weights are also in a small range, usually from -1 to 1,
 rarely might reach -2, or 2.
@@ -553,23 +555,17 @@ y &= 189 - 9850 \text{ k\euro}
 Also, I divide the price by $10^{3}$, keeping it in thousand of euros (k\euro).
 This makes the numbers clearer and potentially has a small impact on the training,
 as the data is shrank by 1000 and the difference between prices is lower.
-
-All of the data must be normalized before it is used in the training, this is
-how the function for $x_1$ looks like:
-
-\[
-x_1 = \frac{x_{\mathrm{raw}} - 19}{500 - 19}
-\]
+All of the data must be normalized before it is used in the training.
 
 
 \subsection{Training Process}
 
 I have a few thousand apartments data from which my model must learn.
 The term epoch is introduced at this point, which refers to a single, complete
-pass of the entire training dataset through the model. I will usually be doing
-30-100 epochs for this model.
-The dataset includes
-values: $(x_1, x_2, x_3, t)$ for each apartment. I have created a program that
+pass of the entire training dataset through the model. I have experimented with
+different number of epochs ranging from 30-200.
+
+The dataset includes values: $(x_1, x_2, x_3, t)$ for each apartment. I have created a program that
 will do the training so I don't have to do it manually.
 
 % In this case, gradient
@@ -581,12 +577,13 @@ will do the training so I don't have to do it manually.
 % but I will be doing around 100-1000 epochs.
 
 As I mentioned earlier, the dataset includes around 4500 entries; it is exactly
-4577 apartments. The data must be separated into training and test datasets. The
+4577 apartments. I will use $N$ for number of data entries used.
+The data must be separated into training and test datasets. The
 training entries are used to train the model, in the process mentioned above.
 On the other hand, the test dataset is used to test the accuracy of predictions
 of the model. The test process illustrates how good the model performs on
 apartments it has never seen before. To separate the dataset into training and
-test datasets, I will be using a 0.95 ratio - 4348 and 229 entries, respectively.
+test datasets, I will be using a 0.8 ratio - 3661 and 916 entries, respectively.
 
 Here is step by step overview of how my program works:
 
@@ -602,8 +599,8 @@ Separate the dataset randomly into two parts: test and training. The ratio is
 
 \[
 \begin{split}
-w_n &\sim \frac{1}{3} U(0, 1) \\
-b &= 0
+w^{(0)}_i &\sim \frac{1}{3} U(0, 1) \\
+b^{(0)} &= 0
 \end{split}
 \]
 
@@ -636,7 +633,7 @@ MSE, MAE or Huber depending on what I have used during the training; and non
 normalized mean average error:
 
 \[
-\frac{1}{n} \sum^{n}_{i=1} |y_i - t_i|
+\frac{1}{N} \sum^{N}_{i=1} |y_i - t_i|
 \]
 
 Where $n$ is the number of entries in the testing dataset.
@@ -655,16 +652,8 @@ as training set might have more outliers in some cases which would affect MSE lo
 differently than MAE loss. This forced me to instead of training one model, train
 several, each shuffled differently and then compare the mean results with other
 models. Furthemore the shuffling random seeds are synchronized accros losses. This
-improves analytical accuracy of the results I will get.
-
-The mean absolute value accross mutliple models looks like:
-
-\[
-\frac{1}{n m} \sum^n_{i=1} \sum^m_{j=1} {|y_{ij} - t_{ij}|}
-\]
-
-Where $n$ is the number of differently trained models, and $m$ is the number of
-entries in training dataset.
+improves analytical accuracy of the results I will get. I will use the letter
+$R$ to represent number of shuffles done.
 
 
 \subsection{Goal}
@@ -681,7 +670,7 @@ absolute error while testing - the average
 difference between the predicted and actual prices in k\euro. The symbol I will
 use to differentiate it from the $\mathrm{MAE}$ loss is
 $\mathrm{MAE}_t$. To further see the whole picture, I will calculate
-the mean absolute percentage error $\mathrm{MAPE}$, which also uses the results
+the mean absolute percentage error $\mathrm{MAPE}_t$, which also uses the results
 of the test. Moreover, because of the shuffling datasets I will have
 a hundred of $\mathrm{MAE}$ errors, alongside mean $\mathrm{MAE}_t$,
 I will calculate standart deviation, which is a stastical value that represents
@@ -689,8 +678,9 @@ how spread out values are in a dataset; and min and max values of $\mathrm{MAE}_
 
 \[
 \begin{split}
-\mathrm{MAPE}_t = \frac{1}{n} \sum^n_{i=1} \frac{|y - t|}{t} \\
-\mathrm{MAE}_t \text{ sd} = \sqrt{\frac{\sum^n_{i=1} (x_i - \overline{x})}{n}} \\
+\mathrm{MAE}_t &= \frac{1}{N {\times} R} \sum^R_{j=1} \sum^N_{i=1} |y_{ji} - t_{ji}| \\
+\mathrm{MAPE}_t &= 100\% {\times} \frac{1}{N {\times} R} \sum^R_{j=1} \sum^N_{i=1} \frac{|y_{ji} - t_{ji}|}{t_{ji}} \\
+\mathrm{MAE}_t \text{ sd} &= \frac{1}{R} \sum^R_{j=1} \sqrt{\frac{\sum^N_{i=1} {(x_{ji} - \overline{x}_j)}^2}{N}} \\
 \end{split}
 \]
 
@@ -708,7 +698,7 @@ of training.
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c}
-& Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}$ (\%) \\
+& Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}_t$ (\%) \\
 \hline
 MSE & 5.69 & 156.66 & 22.17 \\
 \hline
@@ -747,13 +737,13 @@ $\eta$ & 0.005 & 0.001 & 0.0005 & 0.0001 & 0.00005 \\
 \hline
 $L_{\mathrm{MSE}}$ $(10^{-4})$ & 5.008 & 4.988 & 4.977 & 5.186 & 46.258 \\
 \hline
-$MAE_{\mathrm{norm}}$ (k\euro) & 151.07 & 150.15 & 149.10 & 148.29 & 621.36 \\
+$\mathrm{MAE}_t$ (k\euro) & 151.07 & 150.15 & 149.10 & 148.29 & 621.36 \\
 \end{tabular}
 \end{table}
 
 
 For MSE I have found it efficient to use $\eta = 0.0001$. It has the lowest
-loss, therefore it would likely have an even lower $MAE_{\mathrm{norm}}$, with
+loss, therefore it would likely have an even lower $\mathrm{MAE}_t$, with
 more shuffles.
 
 \subsubsection{MAE}
@@ -764,14 +754,14 @@ more shuffles.
 \begin{tabular}{c|c|c|c|c}
 $\eta$ & 0.005 & 0.001 & 0.0005 & 0.0001 \\
 \hline
-$L_{\mathrm{MSE}}$ $(10^{-4})$ & 6.19 & 6.284 & 6.326 & 20.196 \\
+$L_{\mathrm{MAE}}$ $(10^{-4})$ & 6.19 & 6.284 & 6.326 & 20.196 \\
 \hline
-$MAE_{\mathrm{norm}}$ (k\euro) & 147.88 & 134.35 & 132.43 & 293.53 \\
+$\mathrm{MAE}_t$ (k\euro) & 147.88 & 134.35 & 132.43 & 293.53 \\
 \end{tabular}
 \end{table}
 
 
-Here I believe that $\eta = 0.0005$ would be most efficient with $MAE_{\mathrm{norm}}$.
+Here I believe that $\eta = 0.0005$ would be most efficient with $\mathrm{MAE}_t$.
 
 
 
@@ -786,24 +776,24 @@ Huber loss with different huber constants and learning rates.
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c|c|c}
-$\eta$ & Huber Constant ($\delta$) & 0.1 & 0.5 & 1 & 1.345 \\
+$\eta$ & Huber Constant ($\delta$) \to & 0.1 & 0.5 & 1 & 1.345 \\
 \hline
 0.005   & $L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.232 & 4.201 & 4.206 & 4.206 \\
 \hline
-0.005   & $MAE_{\mathrm{norm}}$ (k\euro) & 135.42 & 148.48 & 149.23 & 149.23 \\
+0.005   & $\mathrm{MAE}_t$ (k\euro) & 135.42 & 148.48 & 149.23 & 149.23 \\
 \hline
 0.001   & $L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.325 & 4.189 & 4.193 & 4.193 \\
 \hline
-0.001   & $MAE_{\mathrm{norm}}$ (k\euro) & 132.96 & 146.92 & 147.78 & 147.78 \\
+0.001   & $\mathrm{MAE}_t$ (k\euro) & 132.96 & 146.92 & 147.78 & 147.78 \\
 \hline
 0.0005  & $L_{\mathrm{MSE}}$ $(10^{-4})$ & 6.836 & 4.406 & 4.362 & 4.36 \\
 \hline
-0.0005  & $MAE_{\mathrm{norm}}$ (k\euro) & 161.62 & 141.15 & 141.82 & 141.82 \\
+0.0005  & $\mathrm{MAE}_t$ (k\euro) & 161.62 & 141.15 & 141.82 & 141.82 \\
 \end{tabular}
 \end{table}
 
 
-Since $\delta = 0.1, 0.5$ worked so well in terms of $MAE_{\mathrm{norm}}$,
+Since $\delta = 0.1, 0.5$ worked so well in terms of $\mathrm{MAE}_t$,
 I have to test more values around them. The learning rate I will be using is
 0.001.
 
@@ -815,12 +805,12 @@ Huber Constant ($\delta$) & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
 \hline
 $L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.154 & 4.027 & 4.014 & 4.013 & 4.014 \\
 \hline
-$MAE_{\mathrm{norm}}$ (k\euro) & 133.76 & 140.63 & 143.83 & 146.55 & 146.55 \\
+$\mathrm{MAE}_t$ (k\euro) & 133.76 & 140.63 & 143.83 & 146.55 & 146.55 \\
 \end{tabular}
 \end{table}
 
 
-The final $\delta$ is think is the best is 0.1. As it has the best $MAE_{\mathrm{norm}}$.
+The final $\delta$ is think is the best is 0.1. As it has the best $\mathrm{MAE}_t$.
 
 
 \subsection{Results}
@@ -832,7 +822,7 @@ Finally everything is set up. I have trained 100 models with each loss function 
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c}
-& Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}$ (\%) \\
+& Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}_t$ (\%) \\
 \hline
 MSE & 5.69 & 156.66 & 22.17 \\
 \hline
@@ -876,12 +866,12 @@ $\mathrm{MAE}_t$: 228.40985091.
 The aim for this paper was to figure out whether a linear regression model could
 accurately predict prices of apartments in Amsterdam and compare performance of
 different loss functions on the mean absolute error after testing. The experiment
-resulted with the least $MAE_{\mathrm{t}}$ being achieved by the Huber loss.
+resulted with the least $\mathrm{MAE}_t$ being achieved by the Huber loss.
 The model can predict apartment prices with the mean error of 153.8 k\euro.
 
 Furthermore, the data has shown that Huber not only has the lowest $\mathrm{MAE}_t$,
-it also has the lowest $\mathrm{MAPE}$, and the lowest standart deviation.
-The minimum $\mathrm{MAE_t}$ is also much lower comparing to the minimum of MSE.
+it also has the lowest $\mathrm{MAPE}_t$, and the lowest standart deviation.
+The minimum $\mathrm{MAE}_t$ is also much lower comparing to the minimum of MSE.
 This shows that Huber was able to achieve the smallest error of 114.16 k{\euro}.
 
 MSE on the other hand, has achieved very similar results to Huber in every

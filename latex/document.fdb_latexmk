@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber document"] 1796740122.06635 "document.bcf" "document.bbl" "document" 1796740465.51508 0
-  "document.bcf" 1796740465.35103 133441 5ebe220f8e9f8afbfa786d5ae70891e6 "lualatex"
+["biber document"] 1796740122.06635 "document.bcf" "document.bbl" "document" 1796752940.3493 0
+  "document.bcf" 1796752940.1951 133441 5ebe220f8e9f8afbfa786d5ae70891e6 "lualatex"
   "references.bib" 1796740039.26774 2227 2650e99066f871253607ff556550d345 ""
   (generated)
   "document.bbl"
   "document.blg"
   (rewritten before read)
-["lualatex"] 1796740463.24859 "/home/lenikitos/program/housingNN/latex/document.tex" "document.pdf" "document" 1796740465.5154 0
+["lualatex"] 1796752938.09769 "/home/lenikitos/program/housingNN/latex/document.tex" "document.pdf" "document" 1796752940.34965 0
   "../images/desmos-huber.png" 1796474964.86058 144965 b673efb7daaeaf01d87dac8a8ed3df5a ""
   "../images/desmos-mae.png" 1796474884.2343 138021 473832e642ed1bf0386c5a3bde9606b6 ""
   "../images/desmos-mse.png" 1796390217.48979 140598 55624e0daedea95b7ae2a5373baf56e7 ""
@@ -21,7 +21,7 @@
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman5-regular.luc" 1796385984.57483 125949 77481c3f38dbf8f1d1c3d431f8f2c5f7 ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman7-regular.luc" 1796385984.48982 128357 7927b6e898300280eee1561ad78bd0e8 ""
   "/home/lenikitos/.texlive2023/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1796385983.40272 270398 b70a5d04fe013162251133586384cb2a ""
-  "/home/lenikitos/program/housingNN/latex/document.tex" 1796740458.35003 41128 cb3117fa76049e234c8e7aaf74eadc2d ""
+  "/home/lenikitos/program/housingNN/latex/document.tex" 1796752933.54165 41395 a328e2b330ad936725ddaaee77efa938 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -205,11 +205,11 @@
   "/usr/share/texmf/fonts/opentype/public/lm/lmroman17-regular.otf" 1255129361 110248 1d75fdc9dbe45e70de83ff6cc79a81c9 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1786213320.18004 128028 f533b797fba58d231669ea19e894e23e ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1787731205 12242074 72863c729c7c6877b094f599863ba4c9 ""
-  "document.aux" 1796740465.34903 8022 9af515c1ea10a35f6024d7fe7a87d76a "lualatex"
+  "document.aux" 1796752940.1931 8022 4c1fa9ac8fb065a04a8fc5a7ea7a696d "lualatex"
   "document.bbl" 1796740122.59052 21782 db62df4b2ea030be648cd789066e765d "biber document"
-  "document.out" 1796740465.35003 5098 c676d6c29d9d0ad9c9b54157165ba341 "lualatex"
-  "document.run.xml" 1796740465.35212 2490 8895861067536f710c5916160b895b8f "lualatex"
-  "document.tex" 1796740458.35003 41128 cb3117fa76049e234c8e7aaf74eadc2d ""
+  "document.out" 1796752940.1941 5098 c676d6c29d9d0ad9c9b54157165ba341 "lualatex"
+  "document.run.xml" 1796752940.19618 2490 8895861067536f710c5916160b895b8f "lualatex"
+  "document.tex" 1796752933.54165 41395 a328e2b330ad936725ddaaee77efa938 ""
   (generated)
   "document.aux"
   "document.bcf"

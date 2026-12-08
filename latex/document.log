@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2026.8.26)  8 DEC 2026 15:34
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2026.8.26)  8 DEC 2026 19:02
  restricted system commands enabled.
 **/home/lenikitos/program/housingNN/latex/document.tex
 (/home/lenikitos/program/housingNN/latex/document.tex
@@ -819,167 +819,166 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2]
-<../images/desmos-mse.png, id=182, 1005.7575pt x 1000.73875pt>
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3]
+<../images/desmos-mse.png, id=193, 1005.7575pt x 1000.73875pt>
 File: ../images/desmos-mse.png Graphic file (type png)
 <use ../images/desmos-mse.png>
-Package luatex.def Info: ../images/desmos-mse.png  used on input line 164.
+Package luatex.def Info: ../images/desmos-mse.png  used on input line 166.
 (luatex.def)             Requested size: 173.44534pt x 172.56654pt.
- [3]
 <../images/desmos-mae.png, id=195, 1002.74625pt x 1003.75pt>
 File: ../images/desmos-mae.png Graphic file (type png)
 <use ../images/desmos-mae.png>
-Package luatex.def Info: ../images/desmos-mae.png  used on input line 198.
+Package luatex.def Info: ../images/desmos-mae.png  used on input line 200.
 (luatex.def)             Requested size: 173.44534pt x 173.60654pt.
  [4<../images/desmos-mse.png>]
 [5<../images/desmos-mae.png>]
 <../images/desmos-huber.png, id=216, 1003.75pt x 1002.74625pt>
 File: ../images/desmos-huber.png Graphic file (type png)
 <use ../images/desmos-huber.png>
-Package luatex.def Info: ../images/desmos-huber.png  used on input line 260.
+Package luatex.def Info: ../images/desmos-huber.png  used on input line 262.
 (luatex.def)             Requested size: 173.44534pt x 173.26462pt.
 <../images/graph_jumps_dots_labels.png, id=219, 722.7pt x 578.16pt>
 File: ../images/graph_jumps_dots_labels.png Graphic file (type png)
 <use ../images/graph_jumps_dots_labels.png>
 Package luatex.def Info: ../images/graph_jumps_dots_labels.png  used on input l
-ine 307.
+ine 309.
 (luatex.def)             Requested size: 346.89731pt x 277.51364pt.
  [6<../images/desmos-huber.png>]
 <../images/graph_weight_bias_loss_sharp.png, id=230, 722.7pt x 578.16pt>
 File: ../images/graph_weight_bias_loss_sharp.png Graphic file (type png)
 <use ../images/graph_weight_bias_loss_sharp.png>
 Package luatex.def Info: ../images/graph_weight_bias_loss_sharp.png  used on in
-put line 326.
+put line 328.
 (luatex.def)             Requested size: 346.89731pt x 277.51364pt.
  [7<../images/graph_jumps_dots_labels.png>] [8<../images/graph_weight_bias_loss_
 sharp.png>]
 [9] [10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20] [21]
-Overfull \hbox (80.08998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (80.08998pt too wide) in paragraph at lines 1013--1033
 []\TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-v
 an-spilbergenstraat-14-1/44452060/,450000,1057
  []
 
 
-Overfull \hbox (48.89998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (48.89998pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 s-ter-dam,63,70,3,2,1,2028,3.3291910453427476 https://www.funda.n
 l/en/de-tail/koop/am-s-ter-dam/appartement-
  []
 
 
-Overfull \hbox (24.2289pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (24.2289pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 groen-van-prinstererstraat-1-c/43354754/,700000,1051 ED Am-s-ter-
 dam,78,90,4,3,1,1904,2.90840976332395
  []
 
 
-Overfull \hbox (40.86998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (40.86998pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-jod
 enbreestraat-116/44402894/,575000,1011
  []
 
 
-Overfull \hbox (110.5289pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (110.5289pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 ter-dam/appartement-nieuwe-prinsengracht-66-f/44411499/,725000,10
 18 VT Am-s-ter-dam,73,90,3,2,1,1891,0.5250307767661186
  []
 
 
-Overfull \hbox (88.16998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (88.16998pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-cat
 harina-van-rennesstraat-1-3/80865022/,825000,1077
  []
 
 
-Overfull \hbox (93.7889pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (93.7889pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 ter-dam/appartement-sarphatistraat-45-c/44420367/,2270000,1018 EW
  Am-s-ter-dam,160,90,5,4,1,1803,0.7578746398819639
  []
 
 
-Overfull \hbox (35.24998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (35.24998pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-zee
 burgerkade-588/80879881/,625000,1019
  []
 
 
-Overfull \hbox (115.62889pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (115.62889pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 ter-dam/appartement-appartement-bouwnr-478/43040952/,720000,1025 WL Am-s-ter-dam,118,50,4,3,1,2020,3.3330363961161567
  []
 
 
-Overfull \hbox (24.99998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (24.99998pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-luz
 acstraat-5-h/44460365/,1075000,1051
  []
 
 
-Overfull \hbox (69.3089pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (69.3089pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 dam/appartement-city-lofts-bouwnr-17/44467389/,439417,1095 PG Am-
 s-ter-dam,51,30,2,1,1,2027,3.922587009907094
  []
 
 
-Overfull \hbox (20.01999pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (20.01999pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-vee
 rstraat-16-1/43308493/,600000,1075
  []
 
 
-Overfull \hbox (5.52888pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (5.52888pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 ST Am-s-ter-dam,63,275,4,2,1,1912,3.7328415044309105 https://www.
 funda.nl/en/de-tail/koop/am-s-ter-
  []
 
 
-Overfull \hbox (62.5789pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (62.5789pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 dam/appartement-oudeschans-17-2/80831296/,550000,1011 KR Am-s-ter
 -dam,74,275,2,1,1,1824,0.7655211122551681
  []
 
 
-Overfull \hbox (8.56998pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (8.56998pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-kle
 iburg-607/44481440/,335000,1104
  []
 
 
-Overfull \hbox (62.6489pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (62.6489pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 dam/appartement-ladogameerhof-189/43342659/,450000,1060 RE Am-s-t
 er-dam,72,90,3,2,1,1999,8.534226873138111
  []
 
 
-Overfull \hbox (9.65997pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (9.65997pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-lut
 onhof-465/44419943/,395000,1043
  []
 
 
-Overfull \hbox (51.6189pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (51.6189pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 dam/appartement-griftstraat-6-1/80857409/,450000,1079 ZA Am-s-ter
 -dam,54,160,2,1,1,1936,2.7887945123300275
  []
 
 
-Overfull \hbox (93.05997pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (93.05997pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 https://www.funda.nl/en/de-tail/koop/am-s-ter-dam/appartement-lif
 tado-urban-80-95-bouwnr-525/43206231/,564000,1064
  []
 
 
-Overfull \hbox (71.52888pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (71.52888pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 AB Am-s-ter-dam,80,50,3,2,1,2028,4.79882789073355 https://www.fun
 da.nl/en/de-tail/koop/am-s-ter-dam/appartement-
  []
 
 
-Overfull \hbox (124.3989pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (124.3989pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 emmastraat-32-k/43130695/,3350000,1075 HV Am-s-ter-dam,300,275,4,
 6,1,1921,2.8477699579495637 https://www.funda.nl/en/de-
  []
 
 
-Overfull \hbox (158.3789pt too wide) in paragraph at lines 1023--1043
+Overfull \hbox (158.3789pt too wide) in paragraph at lines 1013--1033
 \TU/lmr/m/n/10 tail/koop/am-s-ter-dam/appartement-jozef-israelskade-89-2/4332892
 7/,850000,1073 RB Am-s-ter-dam,113,160,6,4,1,1923,2.061875592256622 
  []
@@ -999,10 +998,10 @@ Package logreq Info: Writing requests to 'document.run.xml'.
 Here is how much of LuaTeX's memory you used:
  19497 strings out of 476553
  125161,1977958 words of node,token memory allocated
- 700 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 36 attribute, 67 glue_spec
-, 36 attribute_list, 1 write, 2 pdf_action nodes
-   avail lists: 2:750,3:262,4:40,5:349,6:31,7:6254,8:67,9:703,10:10,11:413
+ 692 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 34 attribute, 67 glue_spec
+, 34 attribute_list, 1 write, 2 pdf_action nodes
+   avail lists: 2:864,3:262,4:40,5:371,6:31,7:6254,8:67,9:703,10:10,11:430
  41040 multiletter control sequences out of 65536+600000
  63 fonts using 4269343 bytes
  72i,20n,78p,720b,5050s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1021,7 +1020,7 @@ y10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/sh
 are/texlive/texmf-dist/fonts/type1/public/eurosym/feymr10.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on document.pdf (23 pages, 961284 bytes).
+Output written on document.pdf (23 pages, 963102 bytes).
 
 PDF statistics: 413 PDF objects out of 1000 (max. 8388607)
  348 compressed objects within 4 object streams
