@@ -743,16 +743,16 @@ of experiment.
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c|c|c}
-$\eta$ & 0.005 & 0.001 & 0.0005 & 0.0001 & 0.00005 \\
+$\eta$ & 0.01 & 0.005 & 0.001 & 0.0005 & 0.0001 \\
 \hline
-$L_{\mathrm{MSE}}$ $(10^{-4})$ & 5.008 & 4.988 & 4.977 & 5.186 & 46.258 \\
+$L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.728 & 4.697 & 4.677 & 4.862 & 15.252 \\
 \hline
-$MAE_{\mathrm{norm}}$ (k\euro) & 151.07 & 150.15 & 149.10 & 148.29 & 621.36 \\
+$MAE_{\mathrm{norm}}$ (k\euro) & 154.25 & 152.03 & 150.07 & 150.69 & 299.08 \\
 \end{tabular}
 \end{table}
 
 
-For MSE I have found it efficient to use $\eta = 0.0001$. It has the lowest
+For MSE I have found it efficient to use $\eta = 0.001$. It has the lowest
 loss, therefore it would likely have an even lower $MAE_{\mathrm{norm}}$, with
 more shuffles.
 
@@ -834,11 +834,11 @@ Finally everything is set up. I have trained 100 models with each loss function 
 \begin{tabular}{c|c|c|c}
 & Mean Loss ($10^{-4}$) & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}$ (\%) \\
 \hline
-MSE & 5.69 & 156.66 & 22.17 \\
+MSE & 5.407 & 148.92 & 21.56 \\
 \hline
-MAE & 7.75 & 190.11 & 27.5 \\
+MAE & 5.487 & 131.17 & 16.4 \\
 \hline
-Huber & 5.4 & 153.8 & 21.96 \\
+Huber & 4.687 & 135.99 & 18.65 \\
 \end{tabular}
 \end{table}
 
@@ -847,13 +847,13 @@ Huber & 5.4 & 153.8 & 21.96 \\
 \begin{table}[H]
 \centering
 \begin{tabular}{c|c|c|c}
-& sd $\mathrm{MAE}_t$ & min $\mathrm{MAE}_t$ & max $\mathrm{MAE}_t$ \\
+& sd $\mathrm{MAE}_t$ (k\euro) & min $\mathrm{MAE}_t$ (k\euro) & max $\mathrm{MAE}_t$ (k\euro) \\
 \hline
-MSE & 18.77 & 123.9 & 228.41 \\
+MSE & 6.02 & 133.14 & 164.38 \\
 \hline
-MAE & 72.06 & 89.67 & 403.65 \\
+MAE & 8.81 & 109.49 & 148.07 \\
 \hline
-Huber & 17.59 & 114.16 & 228.41 \\
+Huber & 7.24 & 118.08 & 153.83 \\
 \end{tabular}
 \end{table}
 

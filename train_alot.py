@@ -23,7 +23,7 @@ FEATURES = ["area", "year", "distance"]
 pathdata_2021 = "data/amsterdam_houses_all_distance.csv"
 
 
-n = 10
+n = 100
 EPOCHS = 200
 # LEARNING_RATE = 0.005
 
@@ -96,24 +96,9 @@ readData = DataLoaderCSV(pathdata_2021)
 with ProcessPoolExecutor(max_workers=12) as executor:
 
     futures = [
-        # executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime, 0.005),         \
-        # executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime, 0.001),         \
-        # executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime, 0.0005),         \
-        # executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime, 0.00001),         \
-        # executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime, 0.0005),        \
-        # executor.submit(do_loss, "huber0", floss.huber, floss.huber_prime, 0.005, HUBER_K=0.1), \
-        # executor.submit(do_loss, "huber1", floss.huber, floss.huber_prime, 0.005, HUBER_K=0.5), \
-        # executor.submit(do_loss, "huber2", floss.huber, floss.huber_prime, 0.005, HUBER_K=1), \
-        # executor.submit(do_loss, "huber3", floss.huber, floss.huber_prime, 0.005, HUBER_K=1.345), \
-        executor.submit(do_loss, "huber0", floss.huber, floss.huber_prime, 0.001, HUBER_K=0.1), \
-        executor.submit(do_loss, "huber1", floss.huber, floss.huber_prime, 0.001, HUBER_K=0.2), \
-        executor.submit(do_loss, "huber2", floss.huber, floss.huber_prime, 0.001, HUBER_K=0.3), \
-        executor.submit(do_loss, "huber3", floss.huber, floss.huber_prime, 0.001, HUBER_K=0.4), \
-        executor.submit(do_loss, "huber3", floss.huber, floss.huber_prime, 0.001, HUBER_K=0.5), \
-        # executor.submit(do_loss, "huber0", floss.huber, floss.huber_prime, 0.0005, HUBER_K=0.1), \
-        # executor.submit(do_loss, "huber1", floss.huber, floss.huber_prime, 0.0005, HUBER_K=0.5), \
-        # executor.submit(do_loss, "huber2", floss.huber, floss.huber_prime, 0.0005, HUBER_K=1), \
-        # executor.submit(do_loss, "huber3", floss.huber, floss.huber_prime, 0.0005, HUBER_K=1.345), \
+        executor.submit(do_loss, "mse"   , floss.mse  , floss.mse_prime, 0.001),         \
+        executor.submit(do_loss, "mae"   , floss.mae  , floss.mae_prime, 0.0005),         \
+        executor.submit(do_loss, "huber", floss.huber, floss.huber_prime, 0.001, HUBER_K=0.1), \
     ]
 
     results = []
