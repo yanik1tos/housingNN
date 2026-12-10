@@ -25,28 +25,29 @@
     \large Mathematics: Analysis and Approaches HL \\
     Internal Assessment
 }
-\author{Nikita Manushin}
 \date{June 2026}
 
 
 
 \begin{document}
-
 \maketitle
+\thispagestyle{empty}
+\newpage
 
+\setcounter{page}{1}
 
 \section{Introduction}
 
 \subsection{Personal Connection}
 
-I have lived in Amsterdam for a while now, and I have become increasignly aware about problems
+I have lived in Amsterdam for a while now, and I have become increasingly aware about problems
 in Dutch housing market. Particularly due to the shortage of houses that causes prices to rise.
 A percentage of the houses might be mispriced leading to worsening of the situation. I believe
 that spreading information about the actual worth of a house could help fix the problem.
 
-Additionally, my interests in programming and artificial intelligence have expired me to
-explore mathematics behind predictive models. I was facinated when Neural Networks became
-powerful enough to communicate with humans in english. It is impressive how simple opperations
+Additionally, my interests in programming and artificial intelligence have inspired me to
+explore mathematics behind predictive models. I was fascinated when Neural Networks became
+powerful enough to communicate with humans in english. It is impressive how simple operations
 on numbers can be used to create a chatbot. Neural networks are the inspiration for this
 paper.
 
@@ -97,7 +98,7 @@ My linear regression model consists independent variables $x_1$, $x_2$, $x_3$ ca
 and a dependent variable $y$
 called ouput. Inputs describe features of a particular apartment: $x_1$ represents the
 living area, $x_2$ is the construction year and $x_3$ represents the distance between
-the apartment and the center of Amsterdam. The distance is calculated using Harvesine formula,
+the apartment and the center of Amsterdam. The distance is calculated using Haversine formula,
 which I took from \cite{harvesine}. The output $y$ is the price of the apartment.
 
 A linear function that has three inputs should have three slopes, which in machine
@@ -122,15 +123,15 @@ and biases are constants.
 Machine Learning encompasses a broad array of algorithms capable of adapting and
 learning from data, according to \cite{ml}. The goal of machine learning is to
 find the specific weights and bias that will predict the output the most accurate.
-Therefore, in function \ref{eq:y}, we can $w_1$, $w_2$, $w_3$ and $b$ are constants
+Therefore, in function \ref{eq:y}, $w_1$, $w_2$, $w_3$ and $b$ are constants
 that are found during the process of machine learning.
 
 In order to quantify the accuracy of a particular set of weights and biases a loss
-function is used. A loss function $L$ has two independent variables: $y$ and $t$,
+function is used. It measures how far off a model's prediction is from the actual
+answer. A loss function $L$ has two independent variables: $y$ and $t$,
 therefore it is written as $L(y, t)$.
 $y$ is the value predicted by the model using those weights and biases and $t$ is
-the actual target value. There are lots of different loss functions, but I will only be
-comparing three: MSE, MAE and Huber.
+the actual target value. I will be comparing 3 loss functions: MSE, MAE and Huber.
 
 For gradient descent I must find derivatives for different functions, including the loss
 functions. A derivative of a function measures how fast it's output changes as it's input
@@ -143,19 +144,24 @@ f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
 
 For loss functions, I will use prime symbol to represent derivative with respect to $y$,
 as derivative with respect to $t$ is not gonna be used in this paper.
-
-\[
-L' = L'(y, t) = \frac{dy}{dL}
-\]
-
-
-
+$L' = L'(y, t) = \frac{dL}{dy}$
 
 
 \subsection{Loss Functions}
 
 
-\subsubsection{MSE}
+\subsubsection{Mean Squared Loss (MSE)}
+
+
+\begin{align}
+L_\mathrm{MSE} &= \frac{1}{2} (y - t) ^ 2
+\label{eq:loss_mse} \\
+L_\mathrm{MSE}' &= y - t
+\notag
+\end{align}
+
+MSE uses squaring to make the error between $y - t$ positive: $(+5)^2 = (-5)^2$.
+The half $\frac{1}{2}$ is there just to make the derivative look cleaner: $y - t$.
 
 
 \begin{figure}[H]
@@ -163,41 +169,30 @@ L' = L'(y, t) = \frac{dy}{dL}
 
     \begin{minipage}{0.4\textwidth}
         \centering
-        \includegraphics[width=1\textwidth]{desmos-mse.png}
+        \includegraphics[width=0.8\textwidth]{desmos-mse.png}
         \caption{MSE loss}
     \end{minipage}
     \hfill
     \begin{minipage}{0.55\textwidth}
         \doublespacing
 
-        \begin{align}
-        L_\mathrm{MSE} &= \frac{1}{2} (y - t) ^ 2
-        \label{eq:loss_mse} \\
-        L_\mathrm{MSE}' &= y - t
-        \notag
-        \end{align}
+        However, the squaring penalizes large errors disproportionately.
+        This could be good, as it gives more importance to cases when the model performs
+        the poorest, however squaring makes the learning sensitive to outliers, \cite{datacamp}.
     \end{minipage}
 \end{figure}
 
 
-MSE uses squaring to create a positive difference between $y$ and $t$:
-$(+5)^2 = (-5)^2$.
-The half $\frac{1}{2}$ is there just to make the derivative look cleaner: $y - t$.
-However, the squaring penalizes large errors disproportionately.
-This could be good, as it gives more importance to cases when the model performs
-the poorest, however squaring makes the learning sensitive to outliers, \cite{datacamp}.
+
+\subsubsection{Mean Absolute Error (MAE)}
 
 
-
-\subsubsection{MAE}
-
-
-\begin{figure}[H]
+\begin{figure}[h]
     \centering
 
     \begin{minipage}{0.4\textwidth}
         \centering
-        \includegraphics[width=1\textwidth]{desmos-mae.png}
+        \includegraphics[width=0.8\textwidth]{desmos-mae.png}
         \caption{MAE loss}
     \end{minipage}
     \hfill
@@ -228,6 +223,12 @@ limit from both sides. Let $y$, the prediction, approach the target $t$.
 \[
 \begin{split}
 \lim_{y \to t^+} \frac{|y - t|}{y - t} &= \lim_{y \to t^+} \frac{+(y - t)}{+(y - t)} = +1 \\
+\end{split}
+\]
+
+
+\[
+\begin{split}
 \lim_{y \to t^-} \frac{|y - t|}{y - t} &= \lim_{y \to t^-} \frac{+(y - t)}{-(y - t)} = -1 \\
 +1 &\neq -1 \\
 \lim_{y \to t^+} L' &\neq \lim_{y \to t^-} L' \\
@@ -237,7 +238,7 @@ limit from both sides. Let $y$, the prediction, approach the target $t$.
 
 
 For my calculations I will define the gradient of MAE at $y = t$ as 1. This convention
-would not have a noticable impact on my experiment, as difference between $y - t$ have
+would not have a noticeable impact on my experiment, as difference between $y - t$ have
 an almost impossible chance of being exactly 0, and even if it does it would not cause
 a significant change in training or testing results.
 
@@ -259,7 +260,7 @@ L_\mathrm{MAE}' &=
 
     \begin{minipage}{0.4\textwidth}
         \centering
-        \includegraphics[width=1\textwidth]{desmos-huber.png}
+        \includegraphics[width=0.8\textwidth]{desmos-huber.png}
         \caption{Huber loss}
     \end{minipage}
     \hfill
@@ -291,12 +292,26 @@ Huber takes advantages of both MSE and MAE, by combining two functions into one
 piecewise, that connects at $x = \delta$. For outliers Huber uses MAE, which makes
 their impact less significant. On the other hand, MSE makes the other data points
 have different importances depending on the errors' magnitude. The only problem is
-finding the most efficient $\delta$. There isn't a straight forward way of finding
-the constant. 1.345 is the classic value for $\delta$ because it achieves a high
-efficiency in most cases, according to \cite{article_my}. I will also test other
-values such as 0.5, 1.0, 2.0, and 5.0 to find the best coefficient for my dataset
-specifically.
+finding the most efficient $\delta$. An analytical way of finding the constant does
+not exist. 1.345 is the classic value for $\delta$ because it achieves a high
+efficiency in most cases, according to \cite{article_my}.
 
+
+How is it built? Firstly, let's say that MSE function does not change:
+$y = \frac{1}{2} (d)^2$. So only the MAE function needs to be adjusted.
+It can be represented as $y = a|d| + c$,
+where $a$ and $c$ are constants. The constant $a$, represents the slope at
+which MAE will continue, therefore it should equal the slope of MSE at
+the connection point $\delta$. $\frac{d}{dy} (a|d| + c) = \frac{d}{dy} (\frac{1}{2} (d)^2)$,
+at $d = \delta$. After deriving: $a \frac{|\delta|}{\delta} = \delta$. I will take
+$|\delta| = \delta$, therefore $a = \delta$. Negative $\delta$ would mirror the function,
+but due to the function being simmetrical, it would not change the result.
+
+At $d = \delta$ MSE and MAE function connects, therefore $a|\delta| + c = \frac{1}{2} (\delta)^2$.
+I already used $|\delta| = \delta$, while $a = \delta$, then the equation becomes
+$(\delta)^2 + c = \frac{1}{2} (\delta)^2$. Therefore, $c = -\frac{1}{2} (\delta)^2$. If we build
+the final function using $a$ and $c$, it becomes $y = \delta |d| - \frac{1}{2} (\delta)^2$. We get the
+same function as Huber's.
 
 
 \subsection{Gradient Descent}
@@ -306,8 +321,8 @@ specifically.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{graph_jumps_dots_labels.png}
-    \caption{Model Representation}
+    \includegraphics[width=0.7\textwidth]{graph_jumps_dots_labels.png}
+    \caption{Gradient Descent}
 \end{figure}
 
 
@@ -316,7 +331,7 @@ Gradient descent is the what calculates a particular weight or bias during the
 machine learning. As shown on the diagram, we could plot the loss function,
 in this case MSE is used, and drop the weight on a random point. Now, after calculating
 the gradient of the loss function we could change the weight in the correct direction
-to get closer to the local minimum. On this example only one weight varies, and
+to get closer to the local minimum. Points: $1 \to 2 \to 3 \to 4 \to 5$. On this example only one weight varies, and
 every other weight and bias are fixed. In the actual machine learning, which will
 be done further, every weight and bias will have its own curve, in which they
 all will be adjusted to approach the minimum of the function simultaneously.
@@ -325,50 +340,9 @@ all will be adjusted to approach the minimum of the function simultaneously.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{graph_weight_bias_loss_sharp.png}
+    \includegraphics[width=0.7\textwidth]{graph_weight_bias_loss_sharp.png}
     \caption{Contour Map}
 \end{figure}
-
-
-
-% \begiN{graphi}
-%         \centering
-%         \includegraphics[width=\textwidth]{}
-%         \caption{Gradient Descent}
-
-% \begin{figure}{0.49\textwidth}
-
-
-%     \centering
-%     \includegraphics[width=\textwidth]{graph_weight_bias_loss_sharp.png}
-%     \caption{Contour Map}
-% \end{minipage}
-
-
-% \begin{figure}[H]
-%     \centering
-
-%     \begin{minipage}{0.49\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{graph_jumps_dots_labels.png}
-%         \caption{Gradient Descent}
-%     \end{minipage}
-%     \hfill
-
-% \end{figure}
-
-
-
-
-% On the graph, the bias is fixed so that it is easier to visualize. Now, to minimize the
-% loss, gradient descent is used. It works by finding the gradients of weight(s) and bias(es)
-% (here it is fixed) and then moving in the direction of the steepest gradient, achieving the
-% minimum of the function.
-
-% At the very start, the weight is random; it is around 0.51. The gradient is calculated and
-% subtracted from the weight, because we want to minimize the loss. The same thing is repeated
-% as many times as possible to achieve the smallest loss, and the gradient ensures that the loss
-% is decreasing.
 
 
 To visualize how gradient descent would look while multiple variables are changing,
@@ -376,24 +350,13 @@ I have computed this contour map where $y$, $t$ are fixed and $w_2$ and $w_3$ ar
 random constants, and depending on how $w_1$ and $b$ are tweaked (by the axis)
 the loss is changing (indicated with the color). (I have picked only two variables
 because it would be almost impossible to visualize a four dimensional
-function like $L_\mathrm{MSE}$ even with $y$ and $t$ fixed).
-
-We can see the purple spots on the diagram which represent the minimums or
+function like $L_\mathrm{MSE}$ even with $y$ and $t$ fixed). We can see the purple
+spots on the diagram which represent the minimums or
 the lower loss areas. The gradient descent should, if set up properly, tweak
-$w_1$ and $b$ that way that the loss will move to those areas.
+$w_1$ and $b$ that way that the loss will move to those areas. You could imagine
+a ball rolling down a slope in a pit. Once it stops - you found the bottom, and a
+minimum of a function.
 
-% This diagram illustrates the loss function with parameters of weight and bias, instead of
-% fixing one of them. The x and y axis are weight and bias, respectively, and the color
-% represents loss as shown on the right side with the colorbar.
-
-% \[
-% L(w, b) = \frac{1}{2}{((wx + b) - t)} ^ 2
-% \]
-
-% Apart from showing the dependency of loss on weight and bias, this diagram also highlights
-% the limitation of the learning method. Gradient decent finds the local minimum of loss
-% function, however this particular local minimum that the model would converge to might
-% not be the global minimum.
 
 
 \subsubsection{Differentiate to find the Gradients}
@@ -408,8 +371,9 @@ y &= w_1x_1 + w_2x_2 + w_3x_3 + b
 \end{split}
 \]
 
-In order to derive further I will have to use partial derivatives. A partial derivative
-is a type of derivative that amplies to multi dimensional/variable functions when
+In order to derive further I will have to use partial derivatives, it uses the symbol $\frac{\partial a}{\partial b}$.
+A partial derivative
+is a type of derivative that applies to multi dimensional/variable functions when
 we have to figure out the rate of change of this function in one particular dimension.
 To partially derive a function I have to treat all of the other variables as
 constants just for the derivative.
@@ -428,8 +392,8 @@ the answer changes with the first weight (this is the one dimension):
 \frac{\partial y}{\partial w_1} &=
 \frac{\partial y}{\partial w_1} (w_1 x_1) +
 \frac{\partial y}{\partial w_1} (w_2 x_2) +
-\frac{\partial y}{\partial w_1} (w_3 x_3) = \\
-&= x_1 + 0 + 0 = x_1
+\frac{\partial y}{\partial w_1} (w_3 x_3) =
+x_1 + 0 + 0 = x_1
 \end{split}
 \]
 
@@ -439,38 +403,39 @@ I can combine two derivatives and find the gradient of $w_1$ with respect to $L$
 
 \begin{equation}
 \begin{split}
-\frac{\partial L}{\partial w_1} &=
-\frac{\partial L}{\partial y} \times \frac{\partial y}{\partial w_1} = \\
-&= (y - t) {\times} x_1
+\frac{\partial L}{\partial w_1} =
+\frac{\partial L}{\partial y} \times \frac{\partial y}{\partial w_1} = (y - t) {\times} x_1
 \end{split}
 \label{eq:dLdw}
 \end{equation}
 
 
-This needs to be done with every other weight and the bias:
+The formula is different for weights and baises, and for different loss functions. The uniform
+formula is:
 
-\begin{align}
-\frac{\partial L}{\partial w_2} =
-\frac{\partial L}{\partial y} \times \frac{\partial y}{\partial w_2} &=
-(y - t) \times x_2
-\notag \\
-\frac{\partial L}{\partial w_3} =
-\frac{\partial L}{\partial y} \times \frac{\partial y}{\partial w_3} &=
-(y - t) \times x_3
-\notag \\
-\frac{\partial L}{\partial b} =
-\frac{\partial L}{\partial y} \times \frac{\partial y}{\partial b} &=
-(y - t)
-\label{eq:dLdb}
-\end{align}
+\[
+\begin{split}
+\text{Let } p &= \text{parameter (weight or bias)} \\
+\frac{\partial L}{\partial p} &=
+\frac{\partial L}{\partial y} \times \frac{\partial y}{\partial p}
+\end{split}
+\label{eq:dLdp}
+\]
 
 
 \subsubsection{Tweak the Weights and Biases}
 
+In this section I use a superscript representing iteration index, like in $a^{(k)}$.
+That does not mean to the power of $k$. That means the value of the variable
+$a$ at the step $k$ of an algorithm. So for example, $a^{(k+1)}$ is the
+next value of $a$ after $a^{(k)}$. Another example is that $a^{(0)}$ is the initial
+value of $a$, at the very beginning of an algorithm. This is done as I already
+have subscripts for most variables ($w_i$).
 
-This is how the model knows in what direction to change the weights/bias and how
-important it is to change a weight/bias to reduce the loss. To change a
-weight/bias we could just subtract the derivative from the weight:
+
+How does the model know in what direction to change the weights/bias and how
+important it is to change a weight/bias to reduce the loss? We could just
+subtract the derivative from the weight:
 
 \[
 \begin{split}
@@ -483,7 +448,7 @@ However, the derivative might be too big, and the weight/bias could change too m
 cause instability, as the weight could overshoot all the time, and it might never reach the
 minimum. To address this a learning rate constant is introduced - $\eta$. The derivative is
 multiplied by it to ensure that the steps are small and thereby reduce overshooting. The
-formula for weight change becomes:
+formula for a parameter change becomes:
 
 \begin{equation}
 p^{(k + 1)} = p^{(k)} - \frac{\partial L}{\partial p^{(k)}} \times \eta
@@ -492,7 +457,7 @@ p^{(k + 1)} = p^{(k)} - \frac{\partial L}{\partial p^{(k)}} \times \eta
 
 $\eta$ is usually somewhere around 0.1 to 0.001. This is done to every weight/bias
 bias during the machine learning process. So for example, this would be the formula
-for the first weight changing with learning rate $\eta$ of 0.01, using MSE loss:
+for the $w_1$ changing with learning rate $\eta$ of 0.01, using MSE loss:
 
 
 \[
@@ -514,8 +479,7 @@ losses for each apartment with a certain weight and bias and that is what is bei
 on the previous graphs. That is why I have not used $x$ nor $t$ as arguments for functions $y$
 and $L$, for the process of learning it is treated as a constant. The weight and bias are the
 independent variables that must be changed. After the model has finished its learning and,
-therefore, has constant weight and bias, the function will become $y(x) = wx + b$ and $x$
-will be the independent variable again.
+therefore, has constant weight and bias, the function will become $y(x_1, x_2, x_3) = w_1x_1 + w_2x_2 + w_3x_3 + b$.
 
 
 \subsection{Normalization}
@@ -526,36 +490,59 @@ Normalization is the process of fitting a set of values into the range between
 0 to 1, according to \cite{datacamp_norm}. In this paper I will be using Min Max
 scaling.
 
-\begin{equation}
-x_{\mathrm{norm}} = \frac{x_{\mathrm{raw}} - x_{\min}}{x_{\max} - x_{\min}}
-\end{equation}
+\[
+\begin{aligned}
+x_{\mathrm{norm}} = \frac{x_{\mathrm{raw}} - x_{\min}}{x_{\max} - x_{\min}} \qquad \qquad \qquad
+x_{\mathrm{denorm}} = x_{\mathrm{nrom}} {\times} (x_{\max} - x_{\min}) + x_{\min}
+\end{aligned}
+\]
 
 
 Where $x_{\mathrm{raw}}$ is the value to be normalized; $x_{\min}$ and $x_{\max}$
 are the minimum and maximum values of the same type in the dataset; $x_{\mathrm{norm}}$
-is the normalized value in the range 0 - 1.
+is the normalized value in the range 0 - 1. This is done for every input: living area,
+construction year and distance, and the output: the price of the apartment.
+Normalization will ensure that weights are also in a small range. After the training and
+testing, the values can be denormalized, so that we, humans, can see how accurate was
+the prediction in actual euros.
 
 
-This is done for every input: living area, construction year and distance, and the ouput: the
-price of the apartment.
-Normalization will ensure that weights are also in a small range, usually from -1 to 1,
-rarely might reach -2, or 2.
+\begin{figure}[H]
+    \centering
 
-For my data the min and max for prices and living areas are respectively:
+    \begin{minipage}{0.6\textwidth}
+        % \centering
+        \doublespacing
 
-\[
-\begin{split}
-x_1 &= 19 - 500 \text{ $m^2$} \\
-x_2 &= 1507 - 2028 \text{ year} \\
-x_3 &= 0.07 - 9.98 \text{ km} \\
-y &= 189 - 9850 \text{ k\euro}
-\end{split}
-\]
+        Also, I divide the price by $10^{3}$, keeping it in thousand of euros (k\euro).
+        This makes the numbers clearer and potentially has a small impact on the training,
+        as the data is shrank by 1000 and the difference between prices is lower.
+        All of the data must be normalized before it is used in the training.
 
-Also, I divide the price by $10^{3}$, keeping it in thousand of euros (k\euro).
-This makes the numbers clearer and potentially has a small impact on the training,
-as the data is shrank by 1000 and the difference between prices is lower.
-All of the data must be normalized before it is used in the training.
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.39\textwidth}
+        \centering
+
+        \begin{table}[H]
+        \centering
+        \begin{tabular}{c|c|c}
+        & min & max \\
+        \hline
+        $x_1$ ($m^2$) & 19 & 500 \\
+        \hline
+        $x_2$ (year) & 1507 & 2028 \\
+        \hline
+        $x_3$ (km) & 0.07 & 9.98 \\
+        \hline
+        $y$ (k\euro) & 189 & 9850
+        \end{tabular}
+        \end{table}
+
+    \end{minipage}
+
+\end{figure}
+
 
 
 \subsection{Training Process}
@@ -577,7 +564,7 @@ will do the training so I don't have to do it manually.
 % but I will be doing around 100-1000 epochs.
 
 As I mentioned earlier, the dataset includes around 4500 entries; it is exactly
-4577 apartments. I will use $N$ for number of data entries used.
+4577 apartments. I will use the letter $N$ for number of data entries used.
 The data must be separated into training and test datasets. The
 training entries are used to train the model, in the process mentioned above.
 On the other hand, the test dataset is used to test the accuracy of predictions
@@ -590,20 +577,14 @@ Here is step by step overview of how my program works:
 \begin{itemize}
     \item Prepare datasets
 
-Find min and max for each variable $x_1$, $x_2$, $x_3$, $t$ and normalize the them.
-Separate the dataset randomly into two parts: test and training. The ratio is
-0.95, therefore there are 229/4348 data entries.
+Find min and max for each variable $x_1$, $x_2$, $x_3$, $t$ and normalize them.
+Separate the dataset randomly into two parts: test and training, with $0.8$ ratio.
 
 
     \item Initialize the weights and bias
 
-\[
-\begin{split}
-w^{(0)}_i &\sim \frac{1}{3} U(0, 1) \\
-b^{(0)} &= 0
-\end{split}
-\]
-
+Weights initialization: $w^{(0)}_i &\sim \frac{1}{3} U(0, 1)$.
+Bias initialization: $b^{(0)} = 0$.
 $U(0, 1)$ - uniform distribution from 0 to 1. $\frac{1}{3}$ because there are
 3 inputs, making the initial prediction smaller.
 
@@ -615,7 +596,7 @@ One epoch:
 
 I extract $(x_1, x_2, x_3, t)$ from a entry in the dataset, with
 those I calculate gradients for the weights and the bias
-using equations~\ref{eq:dLdw} and~\ref{eq:dLdb}.
+using equations~\ref{eq:dLdp}.
 Using those gradients new weights and bias are calculated using
 equations~\ref{eq:wb_change}. Then I extract the next entry from the dataset,
 and repeat the process until I do that for the whole training dataset.
@@ -627,16 +608,14 @@ $w_1, w_2, w_3, b$. The model is ready to predict house prices.
     \item Testing
 
 For each of the entries from the testing dataset extract $(x_1, x_2, x_3, t)$,
-using them I calculate $y$, using $w_1x_1 + w_2x_2 + w_3x_3 + b$. To compare
-predicted $y$ and the actual $t$ I use two methods: normalized losses such as
+using them I calculate $y$, with ~\ref{eq:y}. To compare
+predicted $y$ and the actual $t$. I use two methods: normalized losses such as
 MSE, MAE or Huber depending on what I have used during the training; and non
 normalized mean average error:
 
 \[
 \frac{1}{N} \sum^{N}_{i=1} |y_i - t_i|
 \]
-
-Where $n$ is the number of entries in the testing dataset.
 
 
 \end{itemize}
@@ -649,9 +628,12 @@ Where $n$ is the number of entries in the testing dataset.
 As I have mentioned earlier, I split the total dataset into two: training and testing.
 However, this approach might result in incorrect comparison of different losses
 as training set might have more outliers in some cases which would affect MSE loss
-differently than MAE loss. This forced me to instead of training one model, train
-several, each shuffled differently and then compare the mean results with other
-models. Furthemore the shuffling random seeds are synchronized accros losses. This
+differently than MAE loss. As I trained few model with different splitting shuffling,
+I got various results. This forced me to lower the splitting ratio from 0.95 to 0.8,
+thereby, increasing the size of the testing dataset, making testing more reliable.
+Furthermore, instead of training one model, I trained
+numerous, each shuffled differently and then compare the mean results with other
+models. Moreover, the shuffling random seeds are synchronized across losses. This
 improves analytical accuracy of the results I will get. I will use the letter
 $R$ to represent number of shuffles done.
 
@@ -662,8 +644,8 @@ My goal is to compare linear-regression models that use MSE, MAE and Huber losse
 on how well they perform at predicting housing prices. However, the usual and
 most natural way of comparing models is comparing the results of mean loss
 between all the test cases. This would not work for me, as I compare models that
-uses different loss functions. I will still obeserve the losses, although I should
-not completely rely on this statstics when comparing results.
+uses different loss functions. I will still observe the losses, although I should
+not completely rely on this statitics when comparing results.
 
 The quantity that I use to compare the results is the non-normalized mean
 absolute error while testing - the average
@@ -672,19 +654,19 @@ use to differentiate it from the $\mathrm{MAE}$ loss is
 $\mathrm{MAE}_t$. To further see the whole picture, I will calculate
 the mean absolute percentage error $\mathrm{MAPE}_t$, which also uses the results
 of the test. Moreover, because of the shuffling datasets I will have
-a hundred of $\mathrm{MAE}$ errors, alongside mean $\mathrm{MAE}_t$,
-I will calculate standart deviation, which is a stastical value that represents
+$R$ of $\mathrm{MAE}$ errors, alongside mean $\mathrm{MAE}_t$,
+I will calculate standard deviation, which is a statistical value that represents
 how spread out values are in a dataset; and min and max values of $\mathrm{MAE}_t$.
 
 \[
 \begin{split}
 \mathrm{MAE}_t &= \frac{1}{N {\times} R} \sum^R_{j=1} \sum^N_{i=1} |y_{ji} - t_{ji}| \\
 \mathrm{MAPE}_t &= 100\% {\times} \frac{1}{N {\times} R} \sum^R_{j=1} \sum^N_{i=1} \frac{|y_{ji} - t_{ji}|}{t_{ji}} \\
-\mathrm{MAE}_t \text{ sd} &= \frac{1}{R} \sum^R_{j=1} \sqrt{\frac{\sum^N_{i=1} {(x_{ji} - \overline{x}_j)}^2}{N}} \\
+\mathrm{MAE}_t \text{ sd} &= \frac{1}{R} \sum^R_{j=1} \sqrt{\frac{\sum^N_{i=1} {({\mathrm{MAE}_t}_{ji} - \overline{\mathrm{MAE}_t}_j)}^2}{N}} \\
 \end{split}
 \]
 
-For $\mathrm{MAE}_t$ sd, $\overline{x}$ is the mean value of $\mathrm{MAE}_t$ errors.
+For $\mathrm{MAE}_t$ sd, $\overline{\mathrm{MAE}_t}$ is the mean value of $\mathrm{MAE}_t$ errors.
 
 
 \subsection{Learning Rate}
@@ -710,13 +692,12 @@ Huber ($\delta=0.1$) & 5.4 & 153.8 & 21.96 \\
 
 
 MAE loss performed really bad, while MSE and Huber were really close. I thought
-that the reason MAE loss performed that poorly is not because of the loss itself,
-but maybe because my assumption that using the same learning rate for each loss is
-fair. Therefore, I began testing different learning rates for each loss function to
+that the reason MAE loss performed that poorly might be not because of the loss itself.
+My assumption, that using same learning rate for all loss function is fair, might be
+wrong. Therefore, I began testing different learning rates for each loss function to
 adjust it specifically.
 
-The Learning Rate $\eta$ should be adjusted for different loss functions,
-otherwise comparison would be inaccurate. The number of epochs and the learning
+The number of epochs and the learning
 rate have an inverse relationship. Decreasing learning rate, means smaller steps
 which is good for improving final results precision, however the model will take
 longer to train. I have found sweet spots for every loss function.
@@ -726,9 +707,9 @@ longer to train. I have found sweet spots for every loss function.
 
 
 Doing 100 shuffles with 100 epochs is taking really long. Furthermore, 100 epochs
-would probably not enough if I decide to lower the learing rate. Therefore, I decided
-to cut the number of shuffles to 20 and increase number of epochs to 200. For this part
-of experiment.
+would probably be not enough if I decide to lower the learning rate. Therefore, I decided
+to cut the number of shuffles to 20 and increase number of epochs to 200. Just for this part
+of experiment. This allowed me to test different learning rates quickly.
 
 \begin{table}[H]
 \centering
@@ -737,23 +718,15 @@ $\eta$ & 0.01 & 0.005 & 0.001 & 0.0005 & 0.0001 \\
 \hline
 $L_{\mathrm{MSE}}$ $(10^{-4})$ & 4.728 & 4.697 & 4.677 & 4.862 & 15.252 \\
 \hline
-<<<<<<< HEAD
 $\mathrm{MAE}_t$ (k\euro) & 151.07 & 150.15 & 149.10 & 148.29 & 621.36 \\
-=======
-$MAE_{\mathrm{norm}}$ (k\euro) & 154.25 & 152.03 & 150.07 & 150.69 & 299.08 \\
->>>>>>> refs/remotes/origin/main
 \end{tabular}
 \end{table}
 
 
-<<<<<<< HEAD
-For MSE I have found it efficient to use $\eta = 0.0001$. It has the lowest
-loss, therefore it would likely have an even lower $\mathrm{MAE}_t$, with
-=======
 For MSE I have found it efficient to use $\eta = 0.001$. It has the lowest
-loss, therefore it would likely have an even lower $MAE_{\mathrm{norm}}$, with
->>>>>>> refs/remotes/origin/main
+loss, therefore it would likely have an even lower $\mathrm{MAE}_t$, with
 more shuffles.
+
 
 \subsubsection{MAE}
 
@@ -778,7 +751,7 @@ Here I believe that $\eta = 0.0005$ would be most efficient with $\mathrm{MAE}_t
 
 
 As I have mentioned earlier Huber loss requires the constant $\delta$, however
-it is difficult to analytically find it. Therefore, I have trained models that use
+it is difficult to find it analytically. Therefore, I have trained models that use
 Huber loss with different huber constants and learning rates.
 
 
@@ -857,112 +830,204 @@ Huber & 7.24 & 118.08 & 153.83 \\
 \end{table}
 
 
-As a result, Huber achieved the lowest loss, lowest $\mathrm{MAE}_t$, and the lowest
-standart devation of errors. MSE was very close to Huber, and MAE scored significantly
-worse. Although MAE achieved the least min error, however the low error was not
-sustained, and the standart deviation is much larger than for other losses.
+As a result, MAE achieved the lowest $\mathrm{MAE}_t$ and $\mathrm{MAPE}_t$, while MSE
+had the lowest spread. Huber achieved the lowest loss, and it's standard deviation and
+$\mathrm{MAE}_t$ was in-between MSE's and MAE's.
 
 
-Fun fact: MSE and Huber loss both had exactly the same max
-$\mathrm{MAE}_t$: 228.40985091.
+
+\subsection{Real World Example}
+
+Now that I have trained and tested numerous model's, I can get the weights and bias that
+it converged to, and use them myself to predict a price of an apartment in Amsterdam.
+I will use results of one of the models that used MAE loss. Here are the weights and bias
+it has converged to (they are rounded, I will use them with 16 decimal places):
 
 
-\section{Evaluation}
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c}
+$w_1$ & $w_2$ & $w_3$ & $y$ \\
+\hline
+0.39639 & -0.00816 & -0.04262 & 0.016 \\
+\end{tabular}
+\end{table}
 
 
-\subsection{Achieving the Aim}
+
+I have picked a random appartment in Amsterdam from funda.nl. It was not in my datasets,
+as I have created them in June, while this apartment was posted in December of 2026.
+\href{https://www.funda.nl/detail/koop/amsterdam/appartement-van-nijenrodeweg-150/80067346/}
+{The apartment is available here}. Here are its properties:
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c}
+$x_1$ Area ($m^2$) & $x_2$ Year & $x_3$ Distance (km) \\
+\hline
+86 & 1967 & 4.67 \\
+\hline
+$\frac{86 - 19}{500 - 19} = 0.139$ & $\frac{1967 - 1507}{2028 - 1507} = 0.883$ &
+$\frac{4.67 - 0.07}{9.98 - 0.07} = 0.464$
+\end{tabular}
+\end{table}
+
+
+Now we use the function for $y$ ~\ref{eq:y} to calculate the normalized prediction.
+And after denormalize it back to k\euro.
+
+
+\[
+\begin{split}
+y &= 0.39639 {\times} 0.139 + -0.00816 {\times} 0.883 + -0.04262 {\times} 0.464 + 0.016 \\
+y &= 0.04422 \\
+y_t &= 0.04422 {\times}(9850 - 189) + 189 = 616.25 \text{ k\euro}
+\end{split}
+\]
+
+616.25 k\euro is the prediction of this model. The actual price of the apartment, as listed
+on the website was 535 k\euro. Therefore, this prediction was not too far off - around 80k\euro.
+I believe that this is really powerful, as it only used three features of the apartment.
+
+
+\section{Analysis}
+
 
 The aim for this paper was to figure out whether a linear regression model could
 accurately predict prices of apartments in Amsterdam and compare performance of
 different loss functions on the mean absolute error after testing. The experiment
-resulted with the least $\mathrm{MAE}_t$ being achieved by the Huber loss.
-The model can predict apartment prices with the mean error of 153.8 k\euro.
-
-Furthermore, the data has shown that Huber not only has the lowest $\mathrm{MAE}_t$,
-it also has the lowest $\mathrm{MAPE}_t$, and the lowest standart deviation.
-The minimum $\mathrm{MAE}_t$ is also much lower comparing to the minimum of MSE.
-This shows that Huber was able to achieve the smallest error of 114.16 k{\euro}.
-
-MSE on the other hand, has achieved very similar results to Huber in every
-statistic except for min $\mathrm{MAE}_t$. This demonstrates that although MSE
-is simple it still performes well most of the time, and unlike Huber it does not
-require a constant that must be somehow calculated.
-
-\subsection{Data}
-
-
-I have collected my data from funda.nl, which is a website that provides a
-marketplace for various housing options in Netherlands. For my dataset I have
-collected information only about apartments in Amsterdam that were being on sale
-on the moment of June 2026. The fact that this data is collected from a marketplace
-which is not controlled externelly, and the people can name their own prices for
-their products, suggests that the value of the house is accurate as it is made up
-by free market forces. On the other hand, the prices are the advertsided prices
-rather than the actual transaction prices. This could potentially create a
-bias that pushes predicted prices higher than the actual price of the worth.
-
-
-The data entries for each apartment consists of more information than just
-living area, construction year and distance from Amsterdam, a part of it will
-be included in the appendix.
-
-
-Furthermore, I have analyzed the data for outliers and there was none, where a
-statistical outlier is an entry in the dataset that value is lower than
-$Q_1 - \mathrm{IQR} \times 1.5$ or higher than $Q_3 + \mathrm{IQR} \times 1.5$.
-This means that the disadvantage of MSE loss, which is prioritizing outliers
-largerly due to the squared error, might not have a significant impact on
-the outcome. This is supported by the results as MSE scored the lowest on the
-mean loss property. On the other hand, the Huber constant that achieved lowest
-normalized MAE is very low: 0.1. This suggests that MAE loss works efficiently
-for the most part except for the area around the kink, below $\delta = 0.1$.
-
-
-Another problem with the data is that there might be a selection bias, as the
-training and testing sets
-were chosed randomly. The inaccuracy created by this bias might create an error
-of $\approx \pm70$ k{\euro} for huber and $\approx \pm 200$ k{\euro} for MAE
-depending on which dataset model was trained and tested. Calculated with
-$\frac{\max - \min}{2}$.
-To face this problem I have trained multiple models with the same parameters, with
-the only difference of training and testing sets and then taking the average of
-the results. This helped comparing loss methods because otherwise selection error
-might be higher than or close to the difference in results for different
-loss methods: $\pm 70 \text{ k\euro } > \pm 25 \text{ k\euro}$. 25 k{\euro} was
-approximated with MAE $\mathrm{MAE}_t$ - Huber $\mathrm{MAE}_t$, divided by two.
-
-
-One of the limitations of this experiment is the number of inputs, features about
-the apartment. For this paper I have used only three features, which in my opinion
-has achieved incredibly high results for the amount of information provided.
-However, the number of features is fixed for this paper, therefore loss method is
-one of the other improvements I can make to this model to improve its performance
-without giving it more information.
-
-
-\subsection{Loss Function Choice}
-
-Huber loss achieved the best results due to its compromise between MSE and MAE losses.
-MSE can be disproportionately impacted by extreme prediction errors. On the other
-hand, MAE is more robust as it treats any error the same.
-
-
-\subsection{Huber Constant}
-
-One important limitations of my way of finding Huber constant, which is
-testing which one works the best, is that I use the same dataset for finding
-that as training for final results. This means that Huber could potentially have
-a bias, due to its constant as it already have seen the dataset. This could be
-improved by having another dataset exactly for this type of training, however I
-am limited in amount of data that I have.
+resulted with the least $\mathrm{MAE}_t$ being achieved by the MAE loss.
+The model can predict apartment prices with the mean error of 131.17 k\euro.
 
 
 
-\subsection{Normalization}
+% \subsection{Data}
 
-I use min-max normalization for my training. This means that all of the values get
-compressed into 0-1 interval, preventing large numerical values from dominating the
-gradients. However, this interval limits the impact of extreme values.
+The main difference between the loss functions I have looked at, is how strongly they
+penalize the outliers in the dataset. Gradient of MAE loss does not depend on
+magnitude of $y - t$, and use only the sign of it. This makes it less sensitive to
+outliers in the target value. Let's say we have a house that costs 500k {\euro},
+which MAE loss predicted to be 300k {\euro}, and we have another house that costs
+5000k {\euro}, which was predicted to be 3000k {\euro}. MAE loss will treat both
+houses the same, even though the error in prediction for the second is greater
+($500 - 300 < 5000 - 3000$).
+
+\[
+\begin{aligned}
+\frac{{\partial}L}{{\partial}y_1} = \frac{|500 - 300|}{500 - 300} = +1
+\qquad \qquad
+\frac{{\partial}L}{{\partial}y_2} = \frac{|5000 - 3000|}{5000 - 3000|} = +1
+\end{aligned}
+\]
+
+
+MSE loss, on the other hand, would punish the 5000k {\euro} house with a much
+greater magnitude than the 500k {\euro} one.
+
+\[
+\begin{aligned}
+\frac{{\partial}L}{{\partial}y_1} &= 500 - 300 = 200
+\qquad \qquad
+\frac{{\partial}L}{{\partial}y_2} &= 5000 - 3000 = 2000
+\end{aligned}
+\]
+
+The fact the MAE performed more efficiently than MSE, suggests that the dataset includes
+many outliers that mess up the prediction for MSE due to its sensitivity. Here are some
+statistics I have collected about prices of houses in my dataset.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c|c|c|c|c|c|c}
+min & max & sd & $Q_1$ & $Q_2$ & $Q_3$ & IQR & Lower & Upper & Outliers \\
+\hline
+189 & 9580 & 546.14 & 449 & 565 & 775 & 326 & -40 & 1264 & 358 \\
+\end{tabular}
+\end{table}
+
+
+$Q_1$, $Q_2$, $Q_3$ are the quartiles representing 25\%, 50\%, and 75\% percentiles, respectively.
+IQR stands for Inter-Quartile Range $= (Q_3 - Q_1)$. Lower boundary $= Q1 - 1.5 {\times} \mathrm{IQR}$
+and upper $= Q3 + 1.5 {\times} \mathrm{IQR}$. The definition of an IQR outlier is a data entry that
+is either smaller than the lower boundary or bigger than the upper. In my dataset there are 358
+price outliers. Furthermore, the maximum price in the dataset is 9580 while the mean ($Q_2$) is only 565.
+For MSE, outliers with prices that are almost 20 times bigger than the mean, can mess with the training
+process and make it harder, for the gradient descent, to converge.
+
+MSE loss had the lowest standard deviation, meaning it had the best consistency among the loss functions.
+An explanation of this could be that it responds strongly to outliers and, therefore, shifts the errors closer
+together with a higher magnitude.
+However, this is not backed up by any theory or research, and this fact was likely caused by the specific
+distribution of my data.
+
+Huber loss is a mix of MAE and MSE losses. The fact that Huber worked best at the constant of 0.1 shows
+that MSE does not work well with most data entries. The constant of 0.1 allowed MAE to take over the most
+part of data entries including the outliers.
+
+
+
+
+\section{Evaluation}
+
+\subsection{Limitations}
+
+
+\begin{itemize}
+
+    \item Normalization
+
+I use min-max as my normalization method. However, there are other methods that
+might have been more appropriate for my research. The main limitation of my method
+is that it is sensitive to outliers. Although the distribution of the data does not
+change, most data entries are squished together, making the difference between them
+less significant.
+
+
+    \item Linear Relationship Assumption
+
+My model, like any other linear regression model, assumes that the relationship between
+my input and output variables is linear. In the real world this would most likely not be
+the case, as the relationship is really complex to represent just linearly. On the other,
+this assumption enables me to simplify the relationship and build a model that even simplified
+can still predict housing prices to a certain degree. In my future investigation, I could
+use a real neural network structure that would enable to model more complex relationships,
+that are not limited linearly.
+
+
+    \item Lack of Data
+
+If I could find more data about housing prices in Amsterdam, the models
+would have more information to work with, and the predictions could
+have a lower $\mathrm{MAE}_t$. Furthermore, I was limited to the number
+of features I used. For this paper I have used only three features, which,
+in my opinion, have achieved incredibly high results for the amount of
+information provided. However, both of those limitations would most likely
+not change the dominance of MAE as the loss function. Because the outliers
+that are already in the dataset would stay and still significantly affect
+MSE training process.
+
+
+    \item Selection Bias
+
+A problem with my experiment is that the different shuffles could affect
+the number of outliers in the training dataset. I tried to reduce impact
+of this bias by training more models with different shuffles, and lowering
+the ratio between training and testing datasets. It was initially 0.95, which
+I lowered to 0.8. This bias could be further improved by making more shuffles,
+or by increasing the size of the dataset itself.
+
+
+    \item Time
+
+As I mentioned earlier, I could have reduce Selection Bias by making even more
+shuffles. Especially at the stage of choosing the learning rate, I have done
+only 10 shuffles. If I had more time for this experiment I could increase that
+to a higher number.
+
+
+\end{itemize}
 
 
 \subsection{Alternate Approaches}
@@ -975,13 +1040,13 @@ machine learning with non-linear functions, which do not have a simple analytica
 solution.
 
 
-\subsection{Real-World Usefullness}
+\subsection{Real-World Application}
 
 To an extent, this model can be used to check prices of housing in Amsterdam.
 However, the inputs are extremely simplified and, although the mathematical model
 behind calculating the parameters might not be the most efficient, a more
 important limitation are the features of the apartments that were not included or
-simply can not be quantified, such as architectural quality, neighbourhood reputation
+simply cannot be quantified, such as architectural quality, neighbourhood reputation
 or buyer's preferences. The model tries to predict the behaviour of real prices,
 however it should not be count as a reliable source of information about
 worth of an apartment.
@@ -990,22 +1055,20 @@ worth of an apartment.
 \section{Conclusion}
 
 I have successfully learned the theory behind linear-regression models and trained
-models that use gradient descent as the the training method, to predict prices of
+models that use gradient descent as the training method, to predict prices of
 apartments in Amsterdam on the moment of June of 2026, with the input data of
 living area, construction year and the distance from the center of Amsterdam.
-I have used three different methods of finding loss: MSE, MAE and Huber. The results
-I got is that Huber has performed the best according to normalized mean absolute
-error across 100 different dataset permutations. It was able to predict housing
-prices with the mean absolute error of 153.8 k{\euro}. MSE was very close to every
-statistic of Huber's, and MSE does not require a constant to be figured out, which
-makes the function very simple to use. One the other hand, MAE performed
-the poorest with the every worst statistics by a huge margin, except for min $\mathrm{MAE}_t$.
-The theory states that MSE is significantly affected by outliers, and will perform
-well on datasets where outliers do not have a great impact on the outcome.
-MAE treats every error the same with the gradient being only proportionate to the
-sign of the error. The results of the experiment is a great example of how the Huber
-loss with a correctly adjusted constant $\delta$ can combine MSE and MAE losses,
-and performing the best.
+I have used three different methods of finding loss: MSE, MAE and Huber. As a result
+of my experiment, MAE loss performed the best according to normalized mean
+absolute error across 100 different dataset permutations. It was able to predict
+housing prices with $\mathrm{MAE}_t$ of 131.17 k{\euro}. The reason to this result
+was likely the insensitivity of this loss function to outliers in the dataset. On the
+other hand, MSE and Huber losses penalized outliers heavily and, therefore, could not
+converge to parameters, more accurate than MAE's, within 200 training epochs. The Huber
+constant was efficient at low values, meaning that MAE is the dominating function.
+Ultimately, although the MSE and Huber loss function could be really useful for lots of
+problems, due to the specific distribution of the dataset that included very expensive
+houses, MAE loss performed the best by penalizing the outliers less significantly.
 
 
 \newpage
@@ -1017,59 +1080,158 @@ and performing the best.
 
 \subsection{Apartment Dataset first 20 entries}
 
-(url,price,address,area,energy,rooms,bedrooms,bathrooms,year,distance)
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Address & Area ($m^2$) & Year & Distance (km) & Price (k{\euro}) \\
+\hline
+1057 RG Amsterdam & 52 & 1924 & 3.529 & 450 \\
+\hline
+1019 AK Amsterdam & 63 & 2028 & 3.329 & 557.7 \\
+\hline
+1051 ED Amsterdam & 78 & 1904 & 2.908 & 700 \\
+\hline
+1011 NS Amsterdam & 76 & 1967 & 0.165 & 575 \\
+\hline
+1018 VT Amsterdam & 73 & 1891 & 0.525 & 725 \\
+\hline
+1077 KW Amsterdam & 109 & 1956 & 3.361 & 825 \\
+\hline
+1018 EW Amsterdam & 160 & 1803 & 0.758 & 2270 \\
+\hline
+1019 HR Amsterdam & 77 & 1990 & 2.688 & 625 \\
+\hline
+1025 WL Amsterdam & 118 & 2020 & 3.333 & 720 \\
+\hline
+1051 JB Amsterdam & 110 & 1927 & 2.676 & 1075 \\
+\hline
+1095 PG Amsterdam & 51 & 2027 & 3.923 & 439.4 \\
+\hline
+1075 ST Amsterdam & 63 & 1912 & 3.733 & 600 \\
+\hline
+1011 KR Amsterdam & 74 & 1824 & 0.766 & 550 \\
+\hline
+1104 EA Amsterdam & 69 & 2016 & 7.317 & 335 \\
+\hline
+1060 RE Amsterdam & 72 & 1999 & 8.534 & 450 \\
+\hline
+1043 EG Amsterdam & 46 & 2020 & 4.996 & 395 \\
+\hline
+1079 ZA Amsterdam & 54 & 1936 & 2.789 & 450 \\
+\hline
+1064 AB Amsterdam & 80 & 2028 & 4.799 & 564 \\
+\hline
+1075 HV Amsterdam & 300 & 1921 & 2.848 & 3350 \\
+\hline
+1073 RB Amsterdam & 113 & 1923 & 2.062 & 850 \\
+\hline
+\end{tabular}
+\end{table}
 
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-van-spilbergenstraat-14-1/44452060/,450000,1057 RG Amsterdam,52,120,4,2,1,1924,3.5290826862522695
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-appartement-bouwnummer-246-bouwnr-246/43241250/,557722,1019 AK Amsterdam,63,70,3,2,1,2028,3.3291910453427476
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-groen-van-prinstererstraat-1-c/43354754/,700000,1051 ED Amsterdam,78,90,4,3,1,1904,2.90840976332395
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-jodenbreestraat-116/44402894/,575000,1011 NS Amsterdam,76,160,3,2,1,1967,0.16489635585843254
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-nieuwe-prinsengracht-66-f/44411499/,725000,1018 VT Amsterdam,73,90,3,2,1,1891,0.5250307767661186
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-catharina-van-rennesstraat-1-3/80865022/,825000,1077 KW Amsterdam,109,120,4,3,1,1956,3.361108507056456
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-sarphatistraat-45-c/44420367/,2270000,1018 EW Amsterdam,160,90,5,4,1,1803,0.7578746398819639
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-zeeburgerkade-588/80879881/,625000,1019 HR Amsterdam,77,210,3,2,1,1990,2.6880432367673266
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-appartement-bouwnr-478/43040952/,720000,1025 WL Amsterdam,118,50,4,3,1,2020,3.3330363961161567
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-luzacstraat-5-h/44460365/,1075000,1051 JB Amsterdam,110,120,5,4,1,1927,2.67572661197875
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-city-lofts-bouwnr-17/44467389/,439417,1095 PG Amsterdam,51,30,2,1,1,2027,3.922587009907094
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-veerstraat-16-1/43308493/,600000,1075 ST Amsterdam,63,275,4,2,1,1912,3.7328415044309105
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-oudeschans-17-2/80831296/,550000,1011 KR Amsterdam,74,275,2,1,1,1824,0.7655211122551681
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-kleiburg-607/44481440/,335000,1104 EA Amsterdam,69,90,4,3,1,2016,7.316545781961656
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-ladogameerhof-189/43342659/,450000,1060 RE Amsterdam,72,90,3,2,1,1999,8.534226873138111
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-lutonhof-465/44419943/,395000,1043 EG Amsterdam,46,70,2,1,1,2020,4.996493734601094
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-griftstraat-6-1/80857409/,450000,1079 ZA Amsterdam,54,160,2,1,1,1936,2.7887945123300275
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-liftado-urban-80-95-bouwnr-525/43206231/,564000,1064 AB Amsterdam,80,50,3,2,1,2028,4.79882789073355
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-emmastraat-32-k/43130695/,3350000,1075 HV Amsterdam,300,275,4,6,1,1921,2.8477699579495637
-https://www.funda.nl/en/detail/koop/amsterdam/appartement-jozef-israelskade-89-2/43328927/,850000,1073 RB Amsterdam,113,160,6,4,1,1923,2.061875592256622
 
-...
 
 \subsection{MSE final results}
 
 
-% \textattachfile[color=1 0 0]{a.txt}{a.txt}
-% \embedfile{a}
-
-Mean: [  0.00056885 156.65563096  22.17741745]
-Std : [ 0.00042978 18.76766956  1.35052741]
-Min : [  0.00017343 123.8981692   18.68425796]
-Max : [  0.00237254 228.40985091  25.63986966]
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+& Loss ($\times 10^{-4})$ & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}_t$ (\%) \\
+\hline
+Mean: & 4.507 & 148.92 & 21.56 \\
+\hline
+Sd: & 1.345 & 6.02 & 0.89 \\
+\hline
+Min: & 2.389 & 133.14 & 19.23 \\
+\hline
+Max: & 8.605 & 164.38 & 23.62 \\
+\hline
+\end{tabular}
+\end{table}
 
 
 \subsection{MAE final results}
 
-Mean: [  0.00077532 190.11176338  27.49729524]
-Std : [ 0.00055889 72.05817785 12.61556908]
-Min : [ 0.00007361 89.66676944 14.08892261]
-Max : [  0.00227826 403.65106158  73.03816849]
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+& Loss ($\times 10^{-4})$ & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}_t$ (\%) \\
+\hline
+Mean: & 5.487 & 131.17 & 16.4 \\
+\hline
+Sd: & 1.815 & 8.81 & 0.69 \\
+\hline
+Min: & 2.567 & 109.49 & 15.33 \\
+\hline
+Max: & 10.690 & 148.07 & 19.81 \\
+\hline
+\end{tabular}
+\end{table}
 
 
 
 \subsection{Huber final results}
 
-Mean: [  0.00053982 153.79857803  21.96287158]
-Std : [ 0.00037417 17.58688833  1.42757939]
-Min : [  0.00012152 114.16412599  18.30568853]
-Max : [  0.00178562 228.40985091  25.63986966]
 
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+& Loss ($\times 10^{-4})$ & $\mathrm{MAE}_t$ (k\euro) & $\mathrm{MAPE}_t$ (\%) \\
+\hline
+Mean: & 4.687 & 135.99 & 18.65 \\
+\hline
+Sd: & 1.559 & 7.24 & 0.68 \\
+\hline
+Min: & 2.289 & 118.08 & 17.08 \\
+\hline
+Max: & 9.145 & 153.83 & 20.16 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Real World Example Settings}
+
+For the real world example I used one of the trained models using MAE. The full weights
+and biases that it has converged to, are:
+
+\[
+\begin{split}
+w_1 &= 0.3963854349843934 \\
+w_2 &= -0.008156269170263106 \\
+w_3 &= -0.042619500250055946 \\
+b &= 0.01599999999999996
+\end{split}
+\]
+
+
+\subsection{GitHub Repository}
+
+
+I have publicly posted my project files to GitHub. It includes the full data I used, scripts I
+have coded and anything else that I have used for this paper.
+Available at \href{https://github.com/yanik1tos/housingNN}{Housing NN at GitHub}.
+
+
+
+\subsection{Part of my code}
+
+Here is a part of my code. This is the function that calculates the gradients for each weight.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{code.png}
+\end{figure}
+
+
+However, this code is difficult to understand without the full context. For which I would advice
+checking the github repository.
 
 
 \end{document}

@@ -89,6 +89,38 @@
       \verb https://www.datacamp.com/tutorial/loss-function-in-machine-learning
       \endverb
     \endentry
+    \entry{funda}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2c9a141e9847d7b91869811eca56f724}{%
+           family={funda},
+           familyi={f\bibinitperiod}}}%
+      }
+      \strng{namehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{fullhash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{bibnamehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{authorbibnamehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{authornamehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{authorfullhash}{2c9a141e9847d7b91869811eca56f724}
+      \field{sortinit}{f}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Je bent bijna op de pagina die je zoekt}
+      \field{urlday}{22}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{n.d.}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.funda.nl/
+      \endverb
+      \verb{url}
+      \verb https://www.funda.nl/
+      \endverb
+    \endentry
     \entry{datacamp_norm}{online}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=fc2033f26ae6c288b39a90ccc69af9bb}{%
@@ -226,36 +258,39 @@
       \verb https://online.stat.psu.edu/stat501/
       \endverb
     \endentry
-    \entry{funda}{online}{}
+    \entry{harvesine}{online}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=844a9ec76f04096aacc0fd6d8ed9e89e}{%
-           family={www.funda.nl.},
-           familyi={w\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=253aa631adc333e17870305dd4edd94f}{%
+           family={Veness},
+           familyi={V\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
       }
-      \strng{namehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{fullhash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{bibnamehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{authorbibnamehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{authornamehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{authorfullhash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \field{sortinit}{w}
-      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \strng{namehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{fullhash}{253aa631adc333e17870305dd4edd94f}
+      \strng{bibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorbibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authornamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorfullhash}{253aa631adc333e17870305dd4edd94f}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Je bent bijna op de pagina die je zoekt}
-      \field{urlday}{22}
-      \field{urlmonth}{11}
+      \field{title}{Calculate distance and bearing between two latitude/longitude points using haversine formula in JavaScript.}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
-      \field{year}{n.d.}
+      \field{year}{2019}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.funda.nl/
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
       \endverb
       \verb{url}
-      \verb https://www.funda.nl/
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
       \endverb
     \endentry
   \enddatalist
@@ -330,6 +365,38 @@
       \verb https://www.datacamp.com/tutorial/loss-function-in-machine-learning
       \endverb
     \endentry
+    \entry{funda}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2c9a141e9847d7b91869811eca56f724}{%
+           family={funda},
+           familyi={f\bibinitperiod}}}%
+      }
+      \strng{namehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{fullhash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{bibnamehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{authorbibnamehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{authornamehash}{2c9a141e9847d7b91869811eca56f724}
+      \strng{authorfullhash}{2c9a141e9847d7b91869811eca56f724}
+      \field{sortinit}{f}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Je bent bijna op de pagina die je zoekt}
+      \field{urlday}{22}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{n.d.}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.funda.nl/
+      \endverb
+      \verb{url}
+      \verb https://www.funda.nl/
+      \endverb
+    \endentry
     \entry{datacamp_norm}{online}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=fc2033f26ae6c288b39a90ccc69af9bb}{%
@@ -467,36 +534,39 @@
       \verb https://online.stat.psu.edu/stat501/
       \endverb
     \endentry
-    \entry{funda}{online}{}
+    \entry{harvesine}{online}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=844a9ec76f04096aacc0fd6d8ed9e89e}{%
-           family={www.funda.nl.},
-           familyi={w\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=253aa631adc333e17870305dd4edd94f}{%
+           family={Veness},
+           familyi={V\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
       }
-      \strng{namehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{fullhash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{bibnamehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{authorbibnamehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{authornamehash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \strng{authorfullhash}{844a9ec76f04096aacc0fd6d8ed9e89e}
-      \field{sortinit}{w}
-      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \strng{namehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{fullhash}{253aa631adc333e17870305dd4edd94f}
+      \strng{bibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorbibnamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authornamehash}{253aa631adc333e17870305dd4edd94f}
+      \strng{authorfullhash}{253aa631adc333e17870305dd4edd94f}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Je bent bijna op de pagina die je zoekt}
-      \field{urlday}{22}
-      \field{urlmonth}{11}
+      \field{title}{Calculate distance and bearing between two latitude/longitude points using haversine formula in JavaScript.}
+      \field{urlday}{8}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
-      \field{year}{n.d.}
+      \field{year}{2019}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.funda.nl/
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
       \endverb
       \verb{url}
-      \verb https://www.funda.nl/
+      \verb https://www.movable-type.co.uk/scripts/latlong.html
       \endverb
     \endentry
   \enddatalist

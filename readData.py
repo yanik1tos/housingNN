@@ -8,16 +8,17 @@ import pandas as pd
 
 
 def find_outliers(x0):
-    Q1 = np.percentile(x, 25)
-    Q3 = np.percentile(x, 75)
+    Q1 = np.percentile(x0, 25)
+    Q2 = np.percentile(x0, 50)
+    Q3 = np.percentile(x0, 75)
     IQR = Q3 - Q1
 
     lower = Q1 - 1.5 * IQR
     upper = Q3 + 1.5 * IQR
 
-    outliers = x[(x < lower) | (x > upper)]
+    outliers = x0[(x0 < lower) | (x0 > upper)]
 
-    return outliers
+    return outliers, (Q1, Q2, Q3, IQR, lower, upper)
 
 
 
@@ -92,6 +93,7 @@ class DataLoaderCSV:
                   ):
         if do_print:
             print("Loading the data in...")
+            print(f"Seed {rand}")
 
         self.features = features
 
@@ -141,7 +143,6 @@ class DataLoaderCSV:
 if "__main__" in __name__:
     pathdata_2021 = "data/amsterdam_houses_all_distance.csv"
 
-
     readData = DataLoaderCSV(pathdata_2021)
     (x_train, y_train), (x_test, y_test) = readData.load_data()
 
@@ -155,19 +156,31 @@ if "__main__" in __name__:
 
 
 
-
-
     print("\n-----\n")
 
     data = DataLoaderCSV(pathdata_2021)
     x, y = data.load_data_raw(features=["area", "year", "distance"])
 
+    for feature, x0 in [("price", y / 1000), ("area", x[:, 0]), ("year", x[:, 1]), ("distance", x[:, 2])]:
+        out, (Q1, Q2, Q3, IQR, lower, upper) = find_outliers(x0)
 
-    for i in range(x.shape[1]):
-        out = find_outliers(x[:, i])
-        print(out)
+        print("---", feature)
 
-        print(len(out))
+        print("min:", round(np.min(x0), 2))
+        print("max:", round(np.max(x0), 2))
+        print("sd:" , round(np.std(x0), 2))
+
+        print("Q1:"   , round(Q1   , 2))
+        print("Q2:"   , round(Q2   , 2))
+        print("Q3:"   , round(Q3   , 2))
+        print("IQR:"  , round(IQR  , 2))
+        print("lower:", round(lower, 2))
+        print("upper:", round(upper, 2))
+
+        print("outliers #  :", len(out))
+        print("outliers 10h:", out[:10])
+
+        print()
 
 
     # print(x.min(axis = 0))

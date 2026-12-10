@@ -114,5 +114,5 @@ def addDistanceCSV():
 
 
 if "__main__" in __name__:
-    # print(distanceAddress("Damrak 87, 1012 LP Amsterdam"))
-    addDistanceCSV()
+    print(distanceAddress("Van Nijenrodeweg 150, 1083 EK Amsterdam"))
+    # addDistanceCSV()

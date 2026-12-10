@@ -1,0 +1,21 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'document.blg'
+[45] biber:340> INFO - === Thu Dec 10, 2026, 19:07:04
+[56] Biber.pm:419> INFO - Reading 'document.bcf'
+[95] Biber.pm:979> INFO - Found 8 citekeys in bib section 0
+[106] Biber.pm:4419> INFO - Processing section 0
+[113] Biber.pm:4610> INFO - Looking for bibtex file 'references.bib' for section 0
+[115] bibtex.pm:1713> INFO - LaTeX decoding ...
+[119] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[171] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[171] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[171] Biber.pm:4239> INFO - Sorting list 'apa/apasortcite//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[171] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[184] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[184] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[184] Biber.pm:4239> INFO - Sorting list 'apa/global//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[184] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[194] bbl.pm:660> INFO - Writing 'document.bbl' with encoding 'UTF-8'
+[197] bbl.pm:763> INFO - Output to document.bbl
+[197] Biber.pm:131> WARN - legacy year field 'n.d.' in entry 'funda' is not an integer - this will probably not sort properly.
+[197] Biber.pm:133> INFO - WARNINGS: 1
